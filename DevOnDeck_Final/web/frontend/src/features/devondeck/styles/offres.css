@@ -1,0 +1,68 @@
+/* Rubrique « Rechercher des offres » : portée depuis la première version React, recolorée avec la charte du projet. */
+.offres-page { max-width: 1160px; }
+
+.offres-search { display: flex; gap: 10px; margin: 0 0 26px; }
+.offres-search input {
+  flex: 1; min-width: 0; padding: 12px 16px; font: inherit; font-size: 14px; color: var(--texte);
+  background: #fff; border: 1px solid #d9d0e8; border-radius: 12px;
+}
+.offres-search input:focus { outline: none; border-color: #7b2d8e; box-shadow: 0 0 0 4px rgba(123, 45, 142, .13); }
+.offres-search .button { white-space: nowrap; }
+
+.offres-message { padding: 18px 20px; background: #fff; border: 1px solid var(--line); border-radius: 14px; color: var(--dd-muted); }
+.offres-message--erreur { color: #c62828; border-color: #f0c9c9; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+.offres-message--erreur p { margin: 0; }
+
+.offres-list { display: grid; gap: 18px; }
+.offre-card {
+  position: relative; display: flex; flex-direction: column; gap: 10px; padding: 24px;
+  background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--ombre);
+  transition: transform .2s, box-shadow .2s;
+}
+.offre-card:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(42, 20, 80, .13); }
+.offre-card__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+.offre-card h3 { margin: 0 0 4px; font-size: 18px; color: var(--nuit); }
+.offre-card__company { margin: 0; font-size: 13px; font-weight: 700; color: #c0394f; }
+.offre-card__meta { margin: 0; font-size: 13px; color: var(--dd-muted); }
+.offre-card__description { margin: 0; font-size: 14px; color: var(--texte); }
+.offre-card .button { align-self: flex-start; margin-top: 6px; }
+
+.offre-tag, .offre-label {
+  display: inline-block; padding: 6px 12px; font-size: 12px; font-weight: 700;
+  color: #5b2d8e; background: #e9e3f1; border-radius: 999px;
+}
+.offre-skills { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.offre-skills li { padding: 5px 12px; font-size: 12px; font-weight: 600; color: #5b2d8e; background: #f5f2f9; border: 1px solid var(--line); border-radius: 999px; }
+
+.offres-pagination { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 26px; }
+.offres-pagination button {
+  min-width: 40px; padding: 9px 14px; font: inherit; font-size: 13px; font-weight: 700; color: #5b2d8e;
+  background: #fff; border: 1px solid #d9d0e8; border-radius: 10px; cursor: pointer;
+}
+.offres-pagination button:hover:not(:disabled) { background: #f5f2f9; }
+.offres-pagination button.active { color: #fff; background: linear-gradient(135deg, #5b2d8e, #c0394f); border-color: transparent; }
+
+.offre-back { display: inline-block; margin-bottom: 20px; font-size: 14px; font-weight: 700; color: #5b2d8e; }
+.offre-back:hover { color: #c0394f; }
+.offre-layout { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; align-items: start; }
+.offre-main, .offre-sidebar { padding: 28px; background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--ombre); }
+.offre-header { padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+.offre-header h1 { margin: 14px 0 6px; font-size: clamp(24px, 3vw, 32px); color: var(--nuit); }
+.offre-header h3 { margin: 0 0 8px; color: #c0394f; font-size: 16px; }
+.offre-header p { margin: 0 0 10px; color: var(--dd-muted); font-size: 14px; }
+.offre-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.offre-section { padding-top: 22px; }
+.offre-section h2 { margin: 0 0 10px; font-size: 18px; color: var(--nuit); }
+.offre-section p, .offre-section li { font-size: 14px; color: var(--texte); }
+.offre-section ul:not(.offre-skills) { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.offre-sidebar { position: sticky; top: 20px; display: grid; gap: 14px; }
+.offre-sidebar h2 { margin: 0 0 4px; font-size: 18px; color: var(--nuit); }
+.offre-info { display: flex; flex-direction: column; gap: 2px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.offre-info span { font-size: 12px; color: var(--dd-muted); }
+.offre-info strong { font-size: 14px; color: var(--nuit); }
+
+@media (max-width: 860px) {
+  .offre-layout { grid-template-columns: 1fr; }
+  .offre-sidebar { position: static; }
+  .offres-search { flex-direction: column; }
+}

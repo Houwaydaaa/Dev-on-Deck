@@ -1,0 +1,145 @@
+/* ===============================================================
+   projet-theme.css : style commun de Projet_DevOnDeck
+   (repris de Inscription.module.css, la référence graphique).
+   Chargé en dernier : il harmonise tous les écrans (tableaux de bord,
+   profil, pages d'erreur) avec la connexion et les inscriptions.
+
+   - violet foncé  #2A1450 → #4A1F7A → #7B2D8E   panneaux / menu latéral
+   - bouton        #5B2D8E → #C0394F             dégradé violet → rouge
+   - fond          #F5F2F9                       lavande très clair
+   - bleu nuit     #1E1B2E                       titres et labels
+   - gris violet   #6B6280                       textes secondaires
+   - bordures      #D9D0E8 (champs) / #E9E3F1 (cartes)
+   =============================================================== */
+:root {
+  color-scheme: light;
+  --dd-erreur: #c62828;
+  --dd-bordure-champ: #d9d0e8;
+  --dd-bordure-champ-survol: #b9a6d6;
+  --dd-halo: 0 0 0 4px rgba(123, 45, 142, 0.14);
+}
+
+body {
+  background: #f5f2f9;
+  font-family: Sora, "Segoe UI", system-ui, sans-serif;
+}
+
+h1, h2, h3, .sidebar-brand, .dashboard-tile, .eyebrow {
+  font-family: Sora, "Segoe UI", system-ui, sans-serif;
+  color: #1e1b2e;
+}
+
+/* ---------- Menu latéral : même panneau violet que la connexion ---------- */
+.sidebar {
+  background: linear-gradient(165deg, #2a1450 0%, #4a1f7a 55%, #7b2d8e 100%);
+}
+
+.sidebar::after {
+  content: "";
+  display: block;
+  position: absolute;
+  right: -140px;
+  bottom: -140px;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(224, 86, 106, 0.5), transparent 70%);
+  pointer-events: none;
+}
+
+.sidebar-inner { z-index: 1; }
+
+.side-link.is-active { background: rgba(255, 255, 255, 0.16); }
+.side-link.is-active::before { background: #ff9e8a; }
+
+/* ---------- Boutons ---------- */
+.button { border-radius: 14px; }
+
+.button--primary {
+  background: linear-gradient(135deg, #5b2d8e, #c0394f, #5b2d8e);
+  background-size: 200% 100%;
+  background-position: 0% 50%;
+  box-shadow: 0 10px 24px rgba(91, 45, 142, 0.28);
+  transition: transform 0.2s, box-shadow 0.3s, background-position 0.5s;
+}
+
+.button--primary:hover:not(:disabled) {
+  transform: translateY(-3px);
+  background-position: 100% 50%;
+  box-shadow: 0 14px 28px rgba(192, 57, 79, 0.35);
+}
+
+.button--primary:active:not(:disabled) { transform: translateY(0) scale(0.98); }
+
+.button--quiet { background: #e9e3f1; color: #5b2d8e; }
+
+/* ---------- Champs de formulaire ---------- */
+.field label { color: #1e1b2e; font-weight: 700; transition: color 0.3s; }
+.field:focus-within label { color: #7b2d8e; }
+
+.field input {
+  padding: 13px 16px;
+  border: 1px solid var(--dd-bordure-champ);
+  border-radius: 12px;
+  background: #ffffff;
+  color: #1e1b2e;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.field input:hover { border-color: var(--dd-bordure-champ-survol); }
+
+.field input:focus {
+  outline: none;
+  border-color: #7b2d8e;
+  box-shadow: var(--dd-halo);
+  transform: none;
+}
+
+.field input[aria-invalid="true"] { border-color: var(--dd-erreur); }
+.field input.readonly-input { background: #f5f2f9; color: #6b6280; }
+.field-error { color: var(--dd-erreur); }
+
+a:focus-visible, button:focus-visible, input:focus-visible { outline-color: #7b2d8e; }
+
+/* ---------- Cartes et pastilles ---------- */
+.panel, .dashboard-tile, .dashboard-panel, .status-panel, .waiting-panel {
+  border-color: #e9e3f1;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(42, 20, 80, 0.07);
+}
+
+.dashboard-tile::before, .form-panel::before, .preview-panel::before {
+  background: linear-gradient(90deg, #5b2d8e, #c0394f, #ff9e8a, #c0394f);
+  background-size: 200% 100%;
+}
+
+.account-avatar, .preview-avatar {
+  background: linear-gradient(135deg, #5b2d8e, #c0394f);
+}
+
+.eyebrow, .tile-action, .quiet-link, .preview-link { color: #5b2d8e; }
+
+/* ---------- Bouton de déconnexion de l'en-tête ---------- */
+.logout-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 16px;
+  padding: 10px 16px;
+  border: 1px solid #d9d0e8;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #5b2d8e;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color 0.3s, border-color 0.3s, background-color 0.3s;
+}
+
+.logout-button:hover { color: #c0394f; border-color: #c0394f; background: #fdf3f5; }
+
+@media (max-width: 560px) {
+  .logout-button span { display: none; }
+  .logout-button { margin-left: 8px; padding: 10px; }
+}
