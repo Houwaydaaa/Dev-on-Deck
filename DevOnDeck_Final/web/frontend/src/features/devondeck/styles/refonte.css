@@ -691,7 +691,21 @@ input:disabled {
   background: #e9e3f1;
   color: var(--violet-clair);
 }
+/* Statuts des candidatures */
+.status-badge--pending {
+  background: #fff3dc;
+  color: #946200;
+}
 
+.status-badge--accepted {
+  background: #e3f5e9;
+  color: #217a43;
+}
+
+.status-badge--rejected {
+  background: #fbe8e8;
+  color: #a52a2a;
+}
 .dashboard-empty,
 .dashboard-loading {
   padding: 24px;

@@ -15,9 +15,6 @@ import { Route as AccesRefuseRouteImport } from './routes/acces-refuse'
 import { Route as ConnexionRouteImport } from './routes/connexion'
 import { Route as InscriptionRouteImport } from './routes/inscription'
 import { Route as AppAdministrateurIndexRouteImport } from './routes/_app.administrateur.index'
-import { Route as AppAdministrateurComptesRouteImport } from './routes/_app.administrateur.comptes'
-import { Route as AppAdministrateurOffresRouteImport } from './routes/_app.administrateur.offres'
-import { Route as AppAdministrateurStatistiquesRouteImport } from './routes/_app.administrateur.statistiques'
 import { Route as AppDeveloppeurIndexRouteImport } from './routes/_app.developpeur.index'
 import { Route as AppDeveloppeurCandidaturesRouteImport } from './routes/_app.developpeur.candidatures'
 import { Route as AppOrganisationIndexRouteImport } from './routes/_app.organisation.index'
@@ -26,8 +23,12 @@ import { Route as AppOrganisationDeveloppeursRouteImport } from './routes/_app.o
 import { Route as AppDeveloppeurOffresIndexRouteImport } from './routes/_app.developpeur.offres.index'
 import { Route as AppDeveloppeurOffresIdRouteImport } from './routes/_app.developpeur.offres.$id'
 import { Route as AppDeveloppeurProfilCreationRouteImport } from './routes/_app.developpeur.profil.creation'
+import { Route as AppOrganisationDeveloppeursIndexRouteImport } from './routes/_app.organisation.developpeurs.index'
+import { Route as AppOrganisationDeveloppeursIdRouteImport } from './routes/_app.organisation.developpeurs.$id'
 import { Route as AppOrganisationOffresIndexRouteImport } from './routes/_app.organisation.offres.index'
 import { Route as AppOrganisationOffresNouvelleRouteImport } from './routes/_app.organisation.offres.nouvelle'
+import { Route as AppOrganisationOffresIdCandidaturesRouteImport } from './routes/_app.organisation.offres.$id.candidatures'
+import { Route as AppOrganisationOffresIdModifierRouteImport } from './routes/_app.organisation.offres.$id.modifier'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -58,23 +59,6 @@ const AppAdministrateurIndexRoute = AppAdministrateurIndexRouteImport.update({
   path: '/administrateur/',
   getParentRoute: () => AppRoute,
 } as any)
-const AppAdministrateurComptesRoute =
-  AppAdministrateurComptesRouteImport.update({
-    id: '/administrateur/comptes',
-    path: '/administrateur/comptes',
-    getParentRoute: () => AppRoute,
-  } as any)
-const AppAdministrateurOffresRoute = AppAdministrateurOffresRouteImport.update({
-  id: '/administrateur/offres',
-  path: '/administrateur/offres',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppAdministrateurStatistiquesRoute =
-  AppAdministrateurStatistiquesRouteImport.update({
-    id: '/administrateur/statistiques',
-    path: '/administrateur/statistiques',
-    getParentRoute: () => AppRoute,
-  } as any)
 const AppDeveloppeurIndexRoute = AppDeveloppeurIndexRouteImport.update({
   id: '/developpeur/',
   path: '/developpeur/',
@@ -120,6 +104,18 @@ const AppDeveloppeurProfilCreationRoute =
     path: '/developpeur/profil/creation',
     getParentRoute: () => AppRoute,
   } as any)
+const AppOrganisationDeveloppeursIndexRoute =
+  AppOrganisationDeveloppeursIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AppOrganisationDeveloppeursRoute,
+  } as any)
+const AppOrganisationDeveloppeursIdRoute =
+  AppOrganisationDeveloppeursIdRouteImport.update({
+    id: '/$id',
+    path: '/$id',
+    getParentRoute: () => AppOrganisationDeveloppeursRoute,
+  } as any)
 const AppOrganisationOffresIndexRoute =
   AppOrganisationOffresIndexRouteImport.update({
     id: '/organisation/offres/',
@@ -132,46 +128,59 @@ const AppOrganisationOffresNouvelleRoute =
     path: '/organisation/offres/nouvelle',
     getParentRoute: () => AppRoute,
   } as any)
+const AppOrganisationOffresIdCandidaturesRoute =
+  AppOrganisationOffresIdCandidaturesRouteImport.update({
+    id: '/organisation/offres/$id/candidatures',
+    path: '/organisation/offres/$id/candidatures',
+    getParentRoute: () => AppRoute,
+  } as any)
+const AppOrganisationOffresIdModifierRoute =
+  AppOrganisationOffresIdModifierRouteImport.update({
+    id: '/organisation/offres/$id/modifier',
+    path: '/organisation/offres/$id/modifier',
+    getParentRoute: () => AppRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/acces-refuse': typeof AccesRefuseRoute
   '/connexion': typeof ConnexionRoute
   '/inscription': typeof InscriptionRoute
-  '/administrateur/comptes': typeof AppAdministrateurComptesRoute
-  '/administrateur/offres': typeof AppAdministrateurOffresRoute
-  '/administrateur/statistiques': typeof AppAdministrateurStatistiquesRoute
   '/developpeur/candidatures': typeof AppDeveloppeurCandidaturesRoute
   '/organisation/candidatures': typeof AppOrganisationCandidaturesRoute
-  '/organisation/developpeurs': typeof AppOrganisationDeveloppeursRoute
+  '/organisation/developpeurs': typeof AppOrganisationDeveloppeursRouteWithChildren
   '/administrateur/': typeof AppAdministrateurIndexRoute
   '/developpeur/': typeof AppDeveloppeurIndexRoute
   '/organisation/': typeof AppOrganisationIndexRoute
   '/developpeur/offres/$id': typeof AppDeveloppeurOffresIdRoute
   '/developpeur/profil/creation': typeof AppDeveloppeurProfilCreationRoute
+  '/organisation/developpeurs/$id': typeof AppOrganisationDeveloppeursIdRoute
   '/organisation/offres/nouvelle': typeof AppOrganisationOffresNouvelleRoute
   '/developpeur/offres/': typeof AppDeveloppeurOffresIndexRoute
+  '/organisation/developpeurs/': typeof AppOrganisationDeveloppeursIndexRoute
   '/organisation/offres/': typeof AppOrganisationOffresIndexRoute
+  '/organisation/offres/$id/candidatures': typeof AppOrganisationOffresIdCandidaturesRoute
+  '/organisation/offres/$id/modifier': typeof AppOrganisationOffresIdModifierRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/acces-refuse': typeof AccesRefuseRoute
   '/connexion': typeof ConnexionRoute
   '/inscription': typeof InscriptionRoute
-  '/administrateur/comptes': typeof AppAdministrateurComptesRoute
-  '/administrateur/offres': typeof AppAdministrateurOffresRoute
-  '/administrateur/statistiques': typeof AppAdministrateurStatistiquesRoute
   '/developpeur/candidatures': typeof AppDeveloppeurCandidaturesRoute
   '/organisation/candidatures': typeof AppOrganisationCandidaturesRoute
-  '/organisation/developpeurs': typeof AppOrganisationDeveloppeursRoute
   '/administrateur': typeof AppAdministrateurIndexRoute
   '/developpeur': typeof AppDeveloppeurIndexRoute
   '/organisation': typeof AppOrganisationIndexRoute
   '/developpeur/offres/$id': typeof AppDeveloppeurOffresIdRoute
   '/developpeur/profil/creation': typeof AppDeveloppeurProfilCreationRoute
+  '/organisation/developpeurs/$id': typeof AppOrganisationDeveloppeursIdRoute
   '/organisation/offres/nouvelle': typeof AppOrganisationOffresNouvelleRoute
   '/developpeur/offres': typeof AppDeveloppeurOffresIndexRoute
+  '/organisation/developpeurs': typeof AppOrganisationDeveloppeursIndexRoute
   '/organisation/offres': typeof AppOrganisationOffresIndexRoute
+  '/organisation/offres/$id/candidatures': typeof AppOrganisationOffresIdCandidaturesRoute
+  '/organisation/offres/$id/modifier': typeof AppOrganisationOffresIdModifierRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -180,20 +189,21 @@ export interface FileRoutesById {
   '/acces-refuse': typeof AccesRefuseRoute
   '/connexion': typeof ConnexionRoute
   '/inscription': typeof InscriptionRoute
-  '/_app/administrateur/comptes': typeof AppAdministrateurComptesRoute
-  '/_app/administrateur/offres': typeof AppAdministrateurOffresRoute
-  '/_app/administrateur/statistiques': typeof AppAdministrateurStatistiquesRoute
   '/_app/developpeur/candidatures': typeof AppDeveloppeurCandidaturesRoute
   '/_app/organisation/candidatures': typeof AppOrganisationCandidaturesRoute
-  '/_app/organisation/developpeurs': typeof AppOrganisationDeveloppeursRoute
+  '/_app/organisation/developpeurs': typeof AppOrganisationDeveloppeursRouteWithChildren
   '/_app/administrateur/': typeof AppAdministrateurIndexRoute
   '/_app/developpeur/': typeof AppDeveloppeurIndexRoute
   '/_app/organisation/': typeof AppOrganisationIndexRoute
   '/_app/developpeur/offres/$id': typeof AppDeveloppeurOffresIdRoute
   '/_app/developpeur/profil/creation': typeof AppDeveloppeurProfilCreationRoute
+  '/_app/organisation/developpeurs/$id': typeof AppOrganisationDeveloppeursIdRoute
   '/_app/organisation/offres/nouvelle': typeof AppOrganisationOffresNouvelleRoute
   '/_app/developpeur/offres/': typeof AppDeveloppeurOffresIndexRoute
+  '/_app/organisation/developpeurs/': typeof AppOrganisationDeveloppeursIndexRoute
   '/_app/organisation/offres/': typeof AppOrganisationOffresIndexRoute
+  '/_app/organisation/offres/$id/candidatures': typeof AppOrganisationOffresIdCandidaturesRoute
+  '/_app/organisation/offres/$id/modifier': typeof AppOrganisationOffresIdModifierRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -202,9 +212,6 @@ export interface FileRouteTypes {
     | '/acces-refuse'
     | '/connexion'
     | '/inscription'
-    | '/administrateur/comptes'
-    | '/administrateur/offres'
-    | '/administrateur/statistiques'
     | '/developpeur/candidatures'
     | '/organisation/candidatures'
     | '/organisation/developpeurs'
@@ -213,29 +220,33 @@ export interface FileRouteTypes {
     | '/organisation/'
     | '/developpeur/offres/$id'
     | '/developpeur/profil/creation'
+    | '/organisation/developpeurs/$id'
     | '/organisation/offres/nouvelle'
     | '/developpeur/offres/'
+    | '/organisation/developpeurs/'
     | '/organisation/offres/'
+    | '/organisation/offres/$id/candidatures'
+    | '/organisation/offres/$id/modifier'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/acces-refuse'
     | '/connexion'
     | '/inscription'
-    | '/administrateur/comptes'
-    | '/administrateur/offres'
-    | '/administrateur/statistiques'
     | '/developpeur/candidatures'
     | '/organisation/candidatures'
-    | '/organisation/developpeurs'
     | '/administrateur'
     | '/developpeur'
     | '/organisation'
     | '/developpeur/offres/$id'
     | '/developpeur/profil/creation'
+    | '/organisation/developpeurs/$id'
     | '/organisation/offres/nouvelle'
     | '/developpeur/offres'
+    | '/organisation/developpeurs'
     | '/organisation/offres'
+    | '/organisation/offres/$id/candidatures'
+    | '/organisation/offres/$id/modifier'
   id:
     | '__root__'
     | '/'
@@ -243,9 +254,6 @@ export interface FileRouteTypes {
     | '/acces-refuse'
     | '/connexion'
     | '/inscription'
-    | '/_app/administrateur/comptes'
-    | '/_app/administrateur/offres'
-    | '/_app/administrateur/statistiques'
     | '/_app/developpeur/candidatures'
     | '/_app/organisation/candidatures'
     | '/_app/organisation/developpeurs'
@@ -254,9 +262,13 @@ export interface FileRouteTypes {
     | '/_app/organisation/'
     | '/_app/developpeur/offres/$id'
     | '/_app/developpeur/profil/creation'
+    | '/_app/organisation/developpeurs/$id'
     | '/_app/organisation/offres/nouvelle'
     | '/_app/developpeur/offres/'
+    | '/_app/organisation/developpeurs/'
     | '/_app/organisation/offres/'
+    | '/_app/organisation/offres/$id/candidatures'
+    | '/_app/organisation/offres/$id/modifier'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -309,27 +321,6 @@ declare module '@tanstack/react-router' {
       path: '/administrateur'
       fullPath: '/administrateur/'
       preLoaderRoute: typeof AppAdministrateurIndexRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/administrateur/comptes': {
-      id: '/_app/administrateur/comptes'
-      path: '/administrateur/comptes'
-      fullPath: '/administrateur/comptes'
-      preLoaderRoute: typeof AppAdministrateurComptesRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/administrateur/offres': {
-      id: '/_app/administrateur/offres'
-      path: '/administrateur/offres'
-      fullPath: '/administrateur/offres'
-      preLoaderRoute: typeof AppAdministrateurOffresRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/administrateur/statistiques': {
-      id: '/_app/administrateur/statistiques'
-      path: '/administrateur/statistiques'
-      fullPath: '/administrateur/statistiques'
-      preLoaderRoute: typeof AppAdministrateurStatistiquesRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/developpeur/': {
@@ -388,6 +379,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppDeveloppeurProfilCreationRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/organisation/developpeurs/': {
+      id: '/_app/organisation/developpeurs/'
+      path: '/'
+      fullPath: '/organisation/developpeurs/'
+      preLoaderRoute: typeof AppOrganisationDeveloppeursIndexRouteImport
+      parentRoute: typeof AppOrganisationDeveloppeursRoute
+    }
+    '/_app/organisation/developpeurs/$id': {
+      id: '/_app/organisation/developpeurs/$id'
+      path: '/$id'
+      fullPath: '/organisation/developpeurs/$id'
+      preLoaderRoute: typeof AppOrganisationDeveloppeursIdRouteImport
+      parentRoute: typeof AppOrganisationDeveloppeursRoute
+    }
     '/_app/organisation/offres/': {
       id: '/_app/organisation/offres/'
       path: '/organisation/offres'
@@ -402,16 +407,44 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppOrganisationOffresNouvelleRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/organisation/offres/$id/candidatures': {
+      id: '/_app/organisation/offres/$id/candidatures'
+      path: '/organisation/offres/$id/candidatures'
+      fullPath: '/organisation/offres/$id/candidatures'
+      preLoaderRoute: typeof AppOrganisationOffresIdCandidaturesRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/organisation/offres/$id/modifier': {
+      id: '/_app/organisation/offres/$id/modifier'
+      path: '/organisation/offres/$id/modifier'
+      fullPath: '/organisation/offres/$id/modifier'
+      preLoaderRoute: typeof AppOrganisationOffresIdModifierRouteImport
+      parentRoute: typeof AppRoute
+    }
   }
 }
 
+interface AppOrganisationDeveloppeursRouteChildren {
+  AppOrganisationDeveloppeursIdRoute: typeof AppOrganisationDeveloppeursIdRoute
+  AppOrganisationDeveloppeursIndexRoute: typeof AppOrganisationDeveloppeursIndexRoute
+}
+
+const AppOrganisationDeveloppeursRouteChildren: AppOrganisationDeveloppeursRouteChildren =
+  {
+    AppOrganisationDeveloppeursIdRoute: AppOrganisationDeveloppeursIdRoute,
+    AppOrganisationDeveloppeursIndexRoute:
+      AppOrganisationDeveloppeursIndexRoute,
+  }
+
+const AppOrganisationDeveloppeursRouteWithChildren =
+  AppOrganisationDeveloppeursRoute._addFileChildren(
+    AppOrganisationDeveloppeursRouteChildren,
+  )
+
 interface AppRouteChildren {
-  AppAdministrateurComptesRoute: typeof AppAdministrateurComptesRoute
-  AppAdministrateurOffresRoute: typeof AppAdministrateurOffresRoute
-  AppAdministrateurStatistiquesRoute: typeof AppAdministrateurStatistiquesRoute
   AppDeveloppeurCandidaturesRoute: typeof AppDeveloppeurCandidaturesRoute
   AppOrganisationCandidaturesRoute: typeof AppOrganisationCandidaturesRoute
-  AppOrganisationDeveloppeursRoute: typeof AppOrganisationDeveloppeursRoute
+  AppOrganisationDeveloppeursRoute: typeof AppOrganisationDeveloppeursRouteWithChildren
   AppAdministrateurIndexRoute: typeof AppAdministrateurIndexRoute
   AppDeveloppeurIndexRoute: typeof AppDeveloppeurIndexRoute
   AppOrganisationIndexRoute: typeof AppOrganisationIndexRoute
@@ -420,15 +453,15 @@ interface AppRouteChildren {
   AppOrganisationOffresNouvelleRoute: typeof AppOrganisationOffresNouvelleRoute
   AppDeveloppeurOffresIndexRoute: typeof AppDeveloppeurOffresIndexRoute
   AppOrganisationOffresIndexRoute: typeof AppOrganisationOffresIndexRoute
+  AppOrganisationOffresIdCandidaturesRoute: typeof AppOrganisationOffresIdCandidaturesRoute
+  AppOrganisationOffresIdModifierRoute: typeof AppOrganisationOffresIdModifierRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
-  AppAdministrateurComptesRoute: AppAdministrateurComptesRoute,
-  AppAdministrateurOffresRoute: AppAdministrateurOffresRoute,
-  AppAdministrateurStatistiquesRoute: AppAdministrateurStatistiquesRoute,
   AppDeveloppeurCandidaturesRoute: AppDeveloppeurCandidaturesRoute,
   AppOrganisationCandidaturesRoute: AppOrganisationCandidaturesRoute,
-  AppOrganisationDeveloppeursRoute: AppOrganisationDeveloppeursRoute,
+  AppOrganisationDeveloppeursRoute:
+    AppOrganisationDeveloppeursRouteWithChildren,
   AppAdministrateurIndexRoute: AppAdministrateurIndexRoute,
   AppDeveloppeurIndexRoute: AppDeveloppeurIndexRoute,
   AppOrganisationIndexRoute: AppOrganisationIndexRoute,
@@ -437,6 +470,9 @@ const AppRouteChildren: AppRouteChildren = {
   AppOrganisationOffresNouvelleRoute: AppOrganisationOffresNouvelleRoute,
   AppDeveloppeurOffresIndexRoute: AppDeveloppeurOffresIndexRoute,
   AppOrganisationOffresIndexRoute: AppOrganisationOffresIndexRoute,
+  AppOrganisationOffresIdCandidaturesRoute:
+    AppOrganisationOffresIdCandidaturesRoute,
+  AppOrganisationOffresIdModifierRoute: AppOrganisationOffresIdModifierRoute,
 }
 
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)

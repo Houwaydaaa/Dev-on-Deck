@@ -7,6 +7,7 @@ import '../services/auth_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/app_widgets.dart';
 import 'role_home_screen.dart';
+import '../services/device_token_service.dart';
 
 // US-07-T06 : connexion, puis ouverture de l'espace correspondant au rôle reçu.
 // Même mise en page que les écrans d'inscription (Projet_DevOnDeck) :
@@ -58,7 +59,14 @@ class _LoginScreenState extends State<LoginScreen> {
         _passwordController.text,
       );
       if (!mounted) return;
-      _ouvrirEspace(session);
+
+// Enregistrement FCM sans bloquer la connexion.
+if (!widget.modeDemo) {
+  await DeviceTokenService().enregistrer(session);
+}
+
+if (!mounted) return;
+_ouvrirEspace(session);
     } on ApiException catch (erreur) {
       if (!mounted) return;
       _showErrorDialog(erreur.message);

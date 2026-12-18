@@ -514,7 +514,7 @@ class _InscriptionDeveloppeurScreenState
                         _field(
                           'Mot de passe',
                           _mdpCtrl,
-                          '8 caractères minimum',
+                          '8 caractères, majuscule, minuscule, chiffre',
                           obscure: _obscure,
                           suffix: IconButton(
                             icon: Icon(
@@ -529,9 +529,17 @@ class _InscriptionDeveloppeurScreenState
                               });
                             },
                           ),
-                          val: (v) => v!.length < 8
-                              ? 'Minimum 8 caractères'
-                              : null,
+                          val: (v) {
+                            final mdp = v ?? '';
+                            if (mdp.length < 8) return 'Minimum 8 caractères';
+                            if (!RegExp(r'[A-Z]').hasMatch(mdp) ||
+                                !RegExp(r'[a-z]').hasMatch(mdp) ||
+                                !RegExp(r'[0-9]').hasMatch(mdp)) {
+                              return 'Majuscule, minuscule et chiffre requis';
+                            }
+                            if (utf8.encode(mdp).length > 72) return 'Mot de passe trop long';
+                            return null;
+                          },
                         ),
 
                         _field(

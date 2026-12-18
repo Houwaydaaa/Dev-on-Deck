@@ -50,7 +50,11 @@ export default function CreationProfil() {
 
   function toggleMainSkill(skill: string) {
     setForm((old) => ({ ...old, competencesPrincipales: togglePrimarySkill(old.competencesPrincipales, skill) }));
-    setErrors((old) => ({ ...old, competencesPrincipales: undefined }));
+    setErrors((old) => {
+        const next = { ...old };
+          delete next.competencesPrincipales;
+            return next;
+            });
     setSaved(false);
   }
 

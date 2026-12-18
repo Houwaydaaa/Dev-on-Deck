@@ -26,6 +26,8 @@ class _OffersScreenState extends State<OffersScreen> {
   bool _chargement = true;
   String? _erreur;
   String _terme = '';
+  String _typeContrat = 'Tous';
+  String _modeTravail = 'Tous';
 
   @override
   void initState() {
@@ -65,9 +67,20 @@ class _OffersScreenState extends State<OffersScreen> {
         o.contractType,
         o.location,
         o.description,
+        o.workMode,
+        o.experience,
         ...o.skills,
+        ...o.missions,
+        ...o.profile,
+        ...o.advantages,
       ];
-      return champs.any((c) => c.toLowerCase().contains(_terme));
+      final correspondRecherche = _terme.isEmpty ||
+          champs.any((c) => c.toLowerCase().contains(_terme));
+      final correspondContrat = _typeContrat == 'Tous' ||
+          o.contractType.toLowerCase() == _typeContrat.toLowerCase();
+      final correspondMode = _modeTravail == 'Tous' ||
+          o.workMode.toLowerCase() == _modeTravail.toLowerCase();
+      return correspondRecherche && correspondContrat && correspondMode;
     }).toList();
   }
 
@@ -121,6 +134,32 @@ class _OffersScreenState extends State<OffersScreen> {
                   setState(() => _terme = valeur.trim().toLowerCase()),
               onSubmitted: (valeur) =>
                   setState(() => _terme = valeur.trim().toLowerCase()),
+            ),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                Expanded(
+                  child: DropdownButtonFormField<String>(
+                    value: _typeContrat,
+                    decoration: const InputDecoration(labelText: 'Contrat'),
+                    items: const ['Tous', 'CDI', 'CDD', 'Stage', 'Freelance', 'Alternance']
+                        .map((v) => DropdownMenuItem(value: v, child: Text(v)))
+                        .toList(),
+                    onChanged: (v) => setState(() => _typeContrat = v ?? 'Tous'),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: DropdownButtonFormField<String>(
+                    value: _modeTravail,
+                    decoration: const InputDecoration(labelText: 'Mode'),
+                    items: const ['Tous', 'Présentiel', 'Distanciel', 'Hybride']
+                        .map((v) => DropdownMenuItem(value: v, child: Text(v)))
+                        .toList(),
+                    onChanged: (v) => setState(() => _modeTravail = v ?? 'Tous'),
+                  ),
+                ),
+              ],
             ),
             const SizedBox(height: 18),
             if (_chargement)

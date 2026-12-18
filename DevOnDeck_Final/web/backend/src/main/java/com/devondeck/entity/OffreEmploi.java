@@ -16,6 +16,9 @@ public class OffreEmploi {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "organisation_id", nullable = false)
+    private Organisation organisation;
 
     @Column(nullable = false, length = 150)
     private String titre;
@@ -109,4 +112,11 @@ public class OffreEmploi {
     public void setCompetences(String competences) { this.competences = competences; }
     public String getAvantages() { return avantages; }
     public void setAvantages(String avantages) { this.avantages = avantages; }
+    public Organisation getOrganisation() {
+    return organisation;
+}
+
+     public void setOrganisation(Organisation organisation) {
+         this.organisation = organisation;
+        }
 }

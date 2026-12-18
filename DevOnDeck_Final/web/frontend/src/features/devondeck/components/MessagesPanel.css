@@ -1,0 +1,15 @@
+.communication-panel { display: grid; gap: 12px; }
+.communication-layout { display: grid; grid-template-columns: minmax(120px, 1fr) minmax(0, 2fr); gap: 12px; }
+.communication-contacts { display: flex; flex-direction: column; gap: 8px; }
+.communication-contacts button { border: 1px solid #ddd; border-radius: 8px; text-align: left; padding: 10px; background: white; color: #292248; overflow-wrap: anywhere; }
+.communication-contacts button[aria-pressed=true] { background: #eee8ff; border-color: #7654ad; }
+.communication-conversation { min-width: 0; }
+.communication-history { display: grid; gap: 8px; max-height: 340px; overflow-y: auto; margin: 10px 0; }
+.communication-mine,.communication-received { padding: 10px; border-radius: 8px; overflow-wrap: anywhere; white-space: pre-wrap; background: #f0f0f5; color: #292248; }
+.communication-mine { background: #eee8ff; }
+.communication-history small { display: block; font-size: 11px; }
+.communication-conversation textarea { width: 100%; padding: 8px; border: 1px solid #bbb; border-radius: 6px; margin-bottom: 6px; resize: vertical; }
+.communication-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
+.communication-notification { display: grid; gap: 8px; margin: 12px 0; }
+.communication-notification textarea { border: 1px solid #bbb; border-radius: 6px; padding: 8px; width: 100%; }
+@media (max-width: 540px) { .communication-layout { grid-template-columns: 1fr; } }

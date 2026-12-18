@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 // Le rôle provient de la réponse du serveur après connexion.
 enum UserRole { developpeur, organisation, administrateur }
 
@@ -34,7 +36,8 @@ UserRole lireRole(String valeur) {
 class UserSession {
   final String id;
   final String email;
-  final String token;
+  String _token;
+  String get token => _token;
   final UserRole role;
   final String prenom;
   final String nom;
@@ -43,12 +46,27 @@ class UserSession {
   UserSession({
     required this.id,
     required this.email,
-    required this.token,
+    required String token,
     required this.role,
     this.prenom = '',
     this.nom = '',
     this.ville = '',
-  });
+  }) : _token = token;
+
+  DateTime? get expiration {
+    try {
+      final parties = token.split('.');
+      if (parties.length != 3) return null;
+      final json = jsonDecode(utf8.decode(base64Url.decode(base64Url.normalize(parties[1]))));
+      return DateTime.fromMillisecondsSinceEpoch((json['exp'] as num).toInt() * 1000);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  void remplacerToken(String nouveauToken) {
+    _token = nouveauToken;
+  }
 
   // Format du backend Spring Boot : {"token":"...", "user":{...}}.
   factory UserSession.fromLoginResponse(Map<String, dynamic> donnees) {

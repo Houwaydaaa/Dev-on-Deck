@@ -16,6 +16,7 @@ export const NAVIGATION: Record<Role, NavItem[]> = {
     { path: "/developpeur/profil/creation", label: "Mon profil", icon: "user" },
     { path: "/developpeur/offres", label: "Rechercher des offres", icon: "search" },
     { path: "/developpeur/candidatures", label: "Mes candidatures", icon: "clipboard" },
+    { path: "/developpeur", label: "Messages", icon: "messages", panel: "messages" },
   ],
   [ROLES.ORGANISATION]: [
     { path: "/organisation", label: "Tableau de bord", icon: "home", end: true },

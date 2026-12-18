@@ -21,6 +21,8 @@ export type ErreursDeveloppeur = Partial<Record<keyof ValeursDeveloppeur, string
 function verifierMotDePasse(e: { motDePasse?: string; confirmation?: string }, motDePasse: string, confirmation: string) {
   if (motDePasse === "") e.motDePasse = "Veuillez saisir un mot de passe !";
   else if (motDePasse.length < 8) e.motDePasse = "Le mot de passe doit contenir au moins 8 caractères !";
+  else if (!/[A-Z]/.test(motDePasse) || !/[a-z]/.test(motDePasse) || !/[0-9]/.test(motDePasse)) e.motDePasse = "Une majuscule, une minuscule et un chiffre sont requis.";
+  else if (new TextEncoder().encode(motDePasse).length > 72) e.motDePasse = "Le mot de passe dépasse 72 octets.";
   if (confirmation === "") e.confirmation = "Veuillez confirmer le mot de passe !";
   else if (confirmation !== motDePasse) e.confirmation = "Les deux mots de passe ne sont pas identiques !";
 }

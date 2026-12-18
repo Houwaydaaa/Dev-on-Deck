@@ -53,6 +53,7 @@ public class InscriptionService {
 
     @Transactional
     public void inscrireDeveloppeur(InscriptionDeveloppeurRequest req) {
+        verifierTailleMotDePasse(req.getMotDePasse());
         String email = emailLibre(req.getEmail());
         Gouvernorat gouv = gouvernorat(req.getRegion());
 
@@ -70,6 +71,7 @@ public class InscriptionService {
 
     @Transactional
     public void inscrireOrganisation(InscriptionOrganisationRequest req) {
+        verifierTailleMotDePasse(req.getMotDePasse());
         String email = emailLibre(req.getEmailContact());
         Gouvernorat gouv = gouvernorat(req.getRegion());
 
@@ -84,5 +86,10 @@ public class InscriptionService {
         org.setGouvernorat(gouv);
         org.setMotDePasseHache(passwordEncoder.encode(req.getMotDePasse()));
         organisationRepo.save(org);
+    }
+    private void verifierTailleMotDePasse(String motDePasse) {
+        if (motDePasse.getBytes(java.nio.charset.StandardCharsets.UTF_8).length > 72) {
+            throw new IllegalArgumentException("Le mot de passe dépasse 72 octets.");
+        }
     }
 }

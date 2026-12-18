@@ -5,6 +5,7 @@ import java.util.List;
 
 public record ProfilResponse(
         Long id,
+        Long utilisateurId,
         String prenom,
         String nom,
         String titreProfessionnel,

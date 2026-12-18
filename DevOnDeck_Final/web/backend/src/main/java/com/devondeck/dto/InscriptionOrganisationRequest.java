@@ -28,6 +28,8 @@ public class InscriptionOrganisationRequest {
 
     @NotBlank(message = "Le mot de passe est obligatoire")
     @Size(min = 8, message = "Le mot de passe doit contenir au moins 8 caractères")
+    @Pattern(regexp = "(?s)(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9]).*",
+            message = "Utilisez une majuscule, une minuscule et un chiffre.")
     private String motDePasse;
 
     public String getNomOrganisation() { return nomOrganisation; }

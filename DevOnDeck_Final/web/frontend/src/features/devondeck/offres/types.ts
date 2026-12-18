@@ -1,3 +1,4 @@
+
 /** Offre d'emploi telle que renvoyée par GET /api/job-offers. */
 export interface Offre {
   id: number;
@@ -29,4 +30,13 @@ export interface PageOffres {
   totalElements: number;
   totalPages: number;
   last: boolean;
+}
+
+/** Candidature renvoyée par GET /api/candidatures. */
+export interface Candidature {
+  id: number;
+  offreEmploiId: number;
+  titreOffre: string;
+  dateCandidature: string;
+  statut: string;
 }

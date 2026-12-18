@@ -92,7 +92,7 @@ export default function InscriptionOrganisation() {
           </Champ>
         </div>
         <div className={styles["row"]}>
-          {champ("motDePasse", "Mot de passe", "8 caractères minimum", "password", "new-password")}
+          {champ("motDePasse", "Mot de passe", "8 caractères, majuscule, minuscule, chiffre", "password", "new-password")}
           {champ("confirmation", "Confirmer le mot de passe", "Répétez le mot de passe", "password", "new-password")}
         </div>
 

@@ -61,17 +61,26 @@ export function storeSession(token: string, user: CurrentUserInput, remember: bo
 }
 
 /** Lit la date d'expiration (« exp ») dans le payload du JWT. La signature n'est vérifiée que par le serveur. */
-export function isTokenExpired(token: string): boolean {
+export function tokenExpiration(token: string): number {
   try {
     const part = token.split(".")[1];
-    if (!part) return true;
+    if (!part) return 0;
     const base64 = part.replace(/-/g, "+").replace(/_/g, "/");
     const padded = base64 + "=".repeat((4 - (base64.length % 4)) % 4);
     const payload = JSON.parse(atob(padded)) as { exp?: number };
-    return typeof payload.exp !== "number" || payload.exp * 1000 <= Date.now();
+    return typeof payload.exp === "number" ? payload.exp * 1000 : 0;
   } catch {
-    return true; // token illisible = considéré comme invalide
+    return 0; // token illisible = considéré comme invalide
   }
+}
+
+export function isTokenExpired(token: string): boolean {
+  return tokenExpiration(token) <= Date.now();
+}
+
+export function sessionRemembered(): boolean {
+  try { return !!window.localStorage.getItem(TOKEN_KEY); }
+  catch { return false; }
 }
 
 export function authHeaders(): Record<string, string> {

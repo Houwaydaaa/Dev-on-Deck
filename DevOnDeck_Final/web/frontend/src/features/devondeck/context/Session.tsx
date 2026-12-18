@@ -8,6 +8,8 @@ import {
   getStoredToken,
   getStoredUser,
   isTokenExpired,
+  tokenExpiration,
+  sessionRemembered,
   storeSession,
 } from "../services/api";
 
@@ -42,6 +44,44 @@ function ServerSession({ children }: { children: ReactNode }) {
       .finally(() => { if (active) setReady(true); });
     return () => { active = false; };
   }, []);
+
+  // Renouvellement avant expiration, uniquement tant qu'une session est active.
+  useEffect(() => {
+    if (!user) return;
+    let actif = true;
+    let enCours = false;
+    async function verifierSession() {
+      const token = getStoredToken();
+      if (!token || isTokenExpired(token)) {
+        clearSession();
+        if (actif) setUser(null);
+        return;
+      }
+      if (enCours || tokenExpiration(token) - Date.now() > 5 * 60 * 1000) return;
+      enCours = true;
+      try {
+        const response = await fetch(`${API_BASE_URL}/api/auth/renouveler`, {
+          method: "POST", headers: { Authorization: `Bearer ${token}` },
+        });
+        // Une déconnexion ou une autre session a pu intervenir pendant l'appel.
+        if (!actif || getStoredToken() !== token) return;
+        if (response.status === 401 || response.status === 403) {
+          clearSession();
+          setUser(null);
+        } else if (response.ok) {
+          const data = await response.json() as { token: string; user: CurrentUserInput };
+          if (actif && getStoredToken() === token && data.token && data.user) {
+            storeSession(data.token, data.user, sessionRemembered());
+            setUser(data.user);
+          }
+        }
+      } catch { /* Réessai au prochain intervalle. */ }
+      finally { enCours = false; }
+    }
+    const timer = window.setInterval(verifierSession, 30000);
+    void verifierSession();
+    return () => { actif = false; window.clearInterval(timer); };
+  }, [user]);
 
   const onSignIn = useCallback((token: string, nextUser: CurrentUserInput, remember: boolean) => {
     storeSession(token, nextUser, remember);

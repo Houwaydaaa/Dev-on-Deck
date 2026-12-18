@@ -1,6 +1,7 @@
+
 import { createFileRoute } from "@tanstack/react-router";
 import RequireRole from "@/features/devondeck/components/RequireRole";
-import RubriqueEnAttente from "@/features/devondeck/pages/RubriqueEnAttente";
+import MesOffresPage from "@/features/devondeck/pages/MesOffresPage";
 import { ROLES } from "@/features/devondeck/utils/roles";
 
 export const Route = createFileRoute("/_app/organisation/offres/")({
@@ -9,14 +10,20 @@ export const Route = createFileRoute("/_app/organisation/offres/")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { title: "Mes offres — DevOnDeck" },
-      { name: "description", content: "Les offres de votre organisation seront regroupées ici." },
+      {
+        name: "description",
+        content: "Consultez et gérez les offres de votre organisation.",
+      },
       { property: "og:title", content: "Mes offres — DevOnDeck" },
-      { property: "og:description", content: "Les offres de votre organisation seront regroupées ici." },
+      {
+        property: "og:description",
+        content: "Consultez et gérez les offres de votre organisation.",
+      },
     ],
   }),
   component: () => (
     <RequireRole role={ROLES.ORGANISATION}>
-      <RubriqueEnAttente title="Mes offres" description="Les offres de votre organisation seront regroupées ici." />
+      <MesOffresPage />
     </RequireRole>
   ),
 });

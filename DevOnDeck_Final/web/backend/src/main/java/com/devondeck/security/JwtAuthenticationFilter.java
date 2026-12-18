@@ -28,13 +28,15 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     private final JwtService jwtService;
     private final UtilisateurRepository utilisateurRepository;
     private final TokenBlacklistService tokenBlacklistService;
+    private final boolean requireHttps;
 
     public JwtAuthenticationFilter(JwtService jwtService,
                                    UtilisateurRepository utilisateurRepository,
-                                   TokenBlacklistService tokenBlacklistService) {
+                                   TokenBlacklistService tokenBlacklistService, boolean requireHttps) {
         this.jwtService = jwtService;
         this.utilisateurRepository = utilisateurRepository;
         this.tokenBlacklistService = tokenBlacklistService;
+        this.requireHttps = requireHttps;
     }
 
     @Override
@@ -42,6 +44,12 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                                     HttpServletResponse response,
                                     FilterChain filterChain) throws ServletException, IOException {
 
+        if (requireHttps && !request.isSecure()) {
+            response.setStatus(403);
+            response.setContentType("application/json;charset=UTF-8");
+            response.getWriter().write("{\"message\":\"Une connexion HTTPS est obligatoire.\"}");
+            return;
+        }
         String authorizationHeader = request.getHeader("Authorization");
 
         if (authorizationHeader != null && authorizationHeader.startsWith("Bearer ")) {

@@ -1,52 +1,66 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+
+import { useCallback, useEffect, useState } from "react";
 import OffreCard from "./OffreCard";
 import Pagination from "./Pagination";
 import SearchBar from "./SearchBar";
-import { getToutesLesOffres } from "./offreService";
-import type { Offre } from "./types";
+import { rechercherOffres } from "../services/offreService";
+import type { Offre, PageOffres } from "./types";
 
 const OFFRES_PAR_PAGE = 3;
 
 /** Rubrique « Rechercher des offres » de l'espace développeur. */
 export default function OffresPage() {
-  const [offres, setOffres] = useState<Offre[]>([]);
+  const [resultat, setResultat] = useState<PageOffres | null>(null);
   const [loading, setLoading] = useState(true);
   const [erreur, setErreur] = useState("");
-  const [page, setPage] = useState(1);
+  const [page, setPage] = useState(0);
   const [recherche, setRecherche] = useState("");
+  const [competence, setCompetence] = useState("");
 
   const charger = useCallback(async () => {
     setLoading(true);
     setErreur("");
+
     try {
-      setOffres(await getToutesLesOffres());
+      const data = await rechercherOffres({
+        motCle: recherche,
+        competence: competence,
+        page,
+        size: OFFRES_PAR_PAGE,
+      });
+
+      setResultat({
+        content: data.content as Offre[],
+        number: data.page,
+        size: data.size,
+        totalElements: data.totalElements,
+        totalPages: data.totalPages,
+        last: data.last,
+      });
     } catch (e) {
-      setErreur(e instanceof Error ? e.message : "Impossible de charger les offres.");
+      setErreur(
+        e instanceof Error
+          ? e.message
+          : "Impossible de charger les offres."
+      );
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [page, recherche, competence]);
 
   useEffect(() => {
     void charger();
   }, [charger]);
 
-  const filtrees = useMemo(() => {
-    if (!recherche) return offres;
-    return offres.filter((o) =>
-      [o.title, o.company, o.contractType, o.location, o.description, ...o.skills]
-        .some((valeur) => (valeur || "").toLowerCase().includes(recherche)),
-    );
-  }, [offres, recherche]);
-
-  const totalPages = Math.ceil(filtrees.length / OFFRES_PAR_PAGE);
-  const debut = (page - 1) * OFFRES_PAR_PAGE;
-  const courantes = filtrees.slice(debut, debut + OFFRES_PAR_PAGE);
-
-  function rechercher(terme: string) {
-    setRecherche(terme.toLowerCase().trim());
-    setPage(1);
+  function rechercher(motCle: string, competenceRecherchee: string) {
+    setRecherche(motCle);
+    setCompetence(competenceRecherchee);
+    setPage(0);
   }
+
+  const offres = resultat?.content ?? [];
+  const totalPages = resultat?.totalPages ?? 0;
+  const totalElements = resultat?.totalElements ?? 0;
 
   return (
     <div className="page offres-page">
@@ -58,29 +72,48 @@ export default function OffresPage() {
 
       <SearchBar onSearch={rechercher} />
 
-      {loading && <p className="offres-message" role="status">Chargement des offres...</p>}
+      {loading && (
+        <p className="offres-message" role="status">
+          Chargement des offres...
+        </p>
+      )}
 
       {!loading && erreur && (
         <div className="offres-message offres-message--erreur" role="alert">
           <p>{erreur}</p>
-          <button type="button" className="button button--quiet" onClick={() => void charger()}>Réessayer</button>
+          <button
+            type="button"
+            className="button button--quiet"
+            onClick={() => void charger()}
+          >
+            Réessayer
+          </button>
         </div>
       )}
 
-      {!loading && !erreur && offres.length === 0 && (
-        <p className="offres-message">Aucune offre disponible pour le moment.</p>
+      {!loading && !erreur && totalElements === 0 && (
+        <p className="offres-message">
+          {recherche || competence
+            ? "Aucune offre ne correspond à vos critères de recherche."
+            : "Aucune offre disponible pour le moment."}
+        </p>
       )}
 
-      {!loading && !erreur && offres.length > 0 && filtrees.length === 0 && (
-        <p className="offres-message">Aucune offre ne correspond à votre recherche.</p>
-      )}
-
-      {!loading && !erreur && courantes.length > 0 && (
+      {!loading && !erreur && offres.length > 0 && (
         <>
           <div className="offres-list">
-            {courantes.map((offre) => <OffreCard key={offre.id} offre={offre} />)}
+            {offres.map((offre) => (
+              <OffreCard key={offre.id} offre={offre} />
+            ))}
           </div>
-          {totalPages > 1 && <Pagination currentPage={page} totalPages={totalPages} onPageChange={setPage} />}
+
+          {totalPages > 1 && (
+            <Pagination
+              currentPage={page + 1}
+              totalPages={totalPages}
+              onPageChange={(nouvellePage) => setPage(nouvellePage - 1)}
+            />
+          )}
         </>
       )}
     </div>

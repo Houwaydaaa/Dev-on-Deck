@@ -249,7 +249,7 @@ public class ProfilService {
         return liste;
     }
 
-    private static ProfilResponse versReponse(ProfilDeveloppeur p) {
+    public static ProfilResponse versReponse(ProfilDeveloppeur p) {
 
         List<ExperienceResponse> experiences =
                 p.getExperiencesProfessionnelles()
@@ -268,6 +268,7 @@ public class ProfilService {
 
         return new ProfilResponse(
                 p.getId(),
+                p.getUtilisateur().getId(),
                 p.getPrenom(),
                 p.getNom(),
                 p.getTitreProfessionnel(),

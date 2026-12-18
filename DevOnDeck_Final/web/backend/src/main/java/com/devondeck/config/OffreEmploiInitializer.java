@@ -5,7 +5,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.boot.CommandLineRunner;
-import org.springframework.stereotype.Component;
 
 import com.devondeck.entity.OffreEmploi;
 import com.devondeck.repository.OffreEmploiRepository;
@@ -14,7 +13,7 @@ import com.devondeck.repository.OffreEmploiRepository;
  * Au démarrage : si la table des offres est vide, insère les offres d'exemple de la première version
  * de la rubrique (sans interface de publication pour l'instant, les organisations ne peuvent pas encore en créer).
  */
-@Component
+//@Component
 public class OffreEmploiInitializer implements CommandLineRunner {
 
     private final OffreEmploiRepository repository;

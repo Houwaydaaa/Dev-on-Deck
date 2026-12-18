@@ -1,5 +1,5 @@
 /* Tailwind v4 entry. Keep every @import at the top. */
-@import "tailwindcss" source(none);
+@import "tailwindcss";
 @source "../src";
 @import "tw-animate-css";
 /* Thème DevOnDeck d'origine, conservé puis recoloré avec la palette de Projet_DevOnDeck. */
@@ -10,3 +10,4 @@
 @import "./features/devondeck/styles/offres.css";
 /* Style commun de Projet_DevOnDeck (référence graphique) : toujours en dernier. */
 @import "./features/devondeck/styles/projet-theme.css";
+@import "./features/devondeck/styles/notifications.css";

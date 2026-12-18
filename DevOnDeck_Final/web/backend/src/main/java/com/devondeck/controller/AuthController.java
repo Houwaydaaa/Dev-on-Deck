@@ -20,6 +20,8 @@ import com.devondeck.service.JwtService;
 import com.devondeck.service.TokenBlacklistService;
 
 import jakarta.validation.Valid;
+import jakarta.servlet.http.HttpServletRequest;
+import com.devondeck.service.LimiteRequetesService;
 
 /** Connexion : POST /api/auth/login, POST /api/auth/logout, GET /api/auth/me. */
 @RestController
@@ -29,23 +31,40 @@ public class AuthController {
     private final AuthService authService;
     private final JwtService jwtService;
     private final TokenBlacklistService tokenBlacklistService;
+    private final LimiteRequetesService limite;
 
     public AuthController(AuthService authService,
                           JwtService jwtService,
-                          TokenBlacklistService tokenBlacklistService) {
+                          TokenBlacklistService tokenBlacklistService, LimiteRequetesService limite) {
         this.authService = authService;
         this.jwtService = jwtService;
         this.tokenBlacklistService = tokenBlacklistService;
+        this.limite = limite;
     }
 
     /** Renvoie le token JWT et les informations du compte, dont son rôle. */
     @PostMapping("/login")
-    public ResponseEntity<Map<String, Object>> login(@Valid @RequestBody LoginRequest request) {
+    public ResponseEntity<Map<String, Object>> login(@Valid @RequestBody LoginRequest request, HttpServletRequest http) {
+        String cle = "login:" + AuthService.normaliserEmail(request.email());
+        limite.verifier("login-ip:" + http.getRemoteAddr(), 30, 15 * 60_000L);
+        limite.verifier(cle, 5, 15 * 60_000L);
         Utilisateur utilisateur = authService.login(request.email(), request.password());
+        limite.reinitialiser(cle);
         String token = jwtService.generateToken(utilisateur.getEmail(), utilisateur.getRole().name());
         return ResponseEntity.ok(Map.<String, Object>of(
                 "token", token,
                 "user", authService.versReponse(utilisateur)));
+    }
+
+    @PostMapping("/renouveler")
+    public ResponseEntity<Map<String, Object>> renouveler(
+            Authentication authentication, @RequestHeader("Authorization") String authorization) {
+        Utilisateur utilisateur = authService.parEmail(authentication.getName());
+        String ancien = authorization.substring(7);
+        limite.verifier("renouvellement:" + utilisateur.getId(), 5, 60_000L);
+        String nouveau = jwtService.generateToken(utilisateur.getEmail(), utilisateur.getRole().name());
+        tokenBlacklistService.revokeToken(ancien, jwtService.getExpirationTime(ancien));
+        return ResponseEntity.ok(Map.of("token", nouveau, "user", authService.versReponse(utilisateur)));
     }
 
     /** Compte lié au token (sert aux clients à vérifier qu'une session est toujours valide). */

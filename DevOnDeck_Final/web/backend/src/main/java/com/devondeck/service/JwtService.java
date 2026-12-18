@@ -25,13 +25,20 @@ public class JwtService {
     private final SecretKey signingKey;
 
     public JwtService(@Value("${jwt.secret}") String secret) {
-        this.signingKey = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
+        // En développement, une clé aléatoire évite de publier une clé partagée.
+        byte[] cle = secret.getBytes(StandardCharsets.UTF_8);
+        if (secret.isBlank()) {
+            cle = new byte[32];
+            new java.security.SecureRandom().nextBytes(cle);
+        }
+        this.signingKey = Keys.hmacShaKeyFor(cle);
     }
 
     /** Crée un token dont le "subject" est l'email ; le rôle est ajouté à titre informatif. */
     public String generateToken(String email, String role) {
         return Jwts.builder()
                 .subject(email)
+                .id(java.util.UUID.randomUUID().toString())
                 .claim("role", role)
                 .issuedAt(new Date())
                 .expiration(new Date(System.currentTimeMillis() + EXPIRATION_TIME))

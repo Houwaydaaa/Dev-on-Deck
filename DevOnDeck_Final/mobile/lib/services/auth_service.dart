@@ -57,6 +57,25 @@ class AuthService {
     }
   }
 
+  Future<void> renouveler(UserSession session) async {
+    final ancien = session.token;
+    final response = await client.post(
+      Uri.parse('$_racine/api/auth/renouveler'),
+      headers: {'Authorization': 'Bearer $ancien'},
+    ).timeout(const Duration(seconds: 15));
+    if (response.statusCode != 200) {
+      throw ApiException(_messageServeur(response) ?? 'Session expirée.',
+          statusCode: response.statusCode);
+    }
+    final nouvelle = UserSession.fromLoginResponse(
+      Map<String, dynamic>.from(jsonDecode(utf8.decode(response.bodyBytes))),
+    );
+    if (nouvelle.id != session.id || nouvelle.role != session.role) {
+      throw ApiException('Session invalide.');
+    }
+    if (session.token == ancien) session.remplacerToken(nouvelle.token);
+  }
+
   // Révoque le token côté serveur. Une erreur réseau n'empêche pas la déconnexion locale.
   Future<void> deconnecter(UserSession session) async {
     if (session.token.isEmpty || session.token == 'DEMO_NON_VALIDE') return;

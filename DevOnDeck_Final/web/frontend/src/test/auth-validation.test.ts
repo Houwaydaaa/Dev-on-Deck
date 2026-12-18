@@ -6,7 +6,7 @@ import { isTokenExpired } from "@/features/devondeck/services/api";
 
 const dev = {
   prenom: "Amal", nom: "Ben Salem", email: "amal@mail.com", adresse: "1 rue X", ville: "Tunis",
-  region: "Tunis", motDePasse: "motdepasse1", confirmation: "motdepasse1",
+  region: "Tunis", motDePasse: "Motdepasse1", confirmation: "Motdepasse1",
 };
 
 describe("connexion", () => {
@@ -24,13 +24,16 @@ describe("inscription développeur", () => {
     expect(validerDeveloppeur({ ...dev, motDePasse: "court", confirmation: "court" }).motDePasse).toMatch(/8 caractères/);
     expect(validerDeveloppeur({ ...dev, confirmation: "autre" }).confirmation).toMatch(/identiques/);
   });
+  it("refuse un mot de passe sans majuscule", () => {
+    expect(validerDeveloppeur({ ...dev, motDePasse: "motdepasse1", confirmation: "motdepasse1" }).motDePasse).toMatch(/majuscule/);
+  });
   it("exige la région", () => expect(validerDeveloppeur({ ...dev, region: "" }).region).toBeTruthy());
 });
 
 describe("inscription organisation", () => {
   const org = {
     nomOrganisation: "Studio", prenomContact: "Sam", nomContact: "Ali", emailContact: "c@o.com",
-    adresse: "2 rue Y", ville: "Sfax", region: "Sfax", motDePasse: "motdepasse1", confirmation: "motdepasse1",
+    adresse: "2 rue Y", ville: "Sfax", region: "Sfax", motDePasse: "Motdepasse1", confirmation: "Motdepasse1",
   };
   it("accepte un formulaire correct", () => expect(validerOrganisation(org)).toEqual({}));
   it("refuse un nom d'organisation vide", () => expect(validerOrganisation({ ...org, nomOrganisation: " " }).nomOrganisation).toBeTruthy());

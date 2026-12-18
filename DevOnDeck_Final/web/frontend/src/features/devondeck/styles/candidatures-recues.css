@@ -1,0 +1,82 @@
+
+.candidatures-recues-page .candidat-card {
+  padding: 26px;
+  border: 1px solid #e9e1f1;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(42, 20, 80, 0.05);
+}
+
+.candidat-section {
+  margin-top: 22px;
+}
+
+.candidat-section h4 {
+  margin-bottom: 10px;
+  color: #49266f;
+  font-size: 15px;
+  font-weight: 750;
+}
+
+.candidat-section p {
+  color: var(--dd-muted);
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.candidat-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.candidat-tags span {
+  padding: 7px 12px;
+  border-radius: 20px;
+  background: #f3edf8;
+  color: #49266f;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.candidat-experience {
+  padding: 14px 0;
+  border-bottom: 1px solid #eee8f4;
+}
+
+.candidat-experience:last-child {
+  border-bottom: none;
+}
+
+.candidat-experience strong {
+  color: #38294b;
+}
+
+.candidat-experience p {
+  margin: 5px 0;
+  color: var(--dd-muted);
+  font-size: 14px;
+}
+
+.candidat-portfolio {
+  margin-top: 20px;
+}
+
+.candidat-portfolio a {
+  color: #7b2d8e;
+  font-weight: 700;
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 700px) {
+  .candidatures-recues-page .candidat-card {
+    padding: 18px;
+  }
+
+  .candidatures-recues-page .offre-card__head {
+    align-items: flex-start;
+    gap: 12px;
+    flex-direction: column;
+  }
+}

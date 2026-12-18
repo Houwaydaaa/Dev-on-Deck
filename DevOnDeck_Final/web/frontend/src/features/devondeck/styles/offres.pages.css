@@ -1,0 +1,201 @@
+
+/* =========================================
+   FORMULAIRE OFFRE - DESIGN MODERNE DEVONDECK
+========================================= */
+
+.offres-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding-bottom: 50px;
+}
+
+/* En-tête */
+.offres-page .page-heading {
+  margin-bottom: 30px;
+}
+
+.offres-page .page-heading h1 {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--nuit);
+  margin: 10px 0;
+  letter-spacing: -0.8px;
+}
+
+.offres-page .page-heading p {
+  color: var(--dd-muted);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* Carte principale */
+form.offre-main {
+  display: block;
+  width: 100%;
+  padding: 34px;
+  box-sizing: border-box;
+  background: #ffffff;
+  border: 1px solid #e9e1f1;
+  border-radius: 22px;
+  box-shadow: 0 12px 35px rgba(42, 20, 80, 0.07);
+}
+
+/* Sections */
+form.offre-main .offre-section {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 24px;
+  padding: 26px 0;
+  border-bottom: 1px solid #eee8f4;
+}
+
+form.offre-main .offre-section:first-child {
+  padding-top: 0;
+}
+
+form.offre-main .offre-section:last-of-type {
+  border-bottom: none;
+}
+
+form.offre-main .offre-section h2 {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #49266f;
+  font-size: 19px;
+  font-weight: 750;
+  letter-spacing: -0.3px;
+}
+
+form.offre-main .offre-section > p:not(:has(label)) {
+  grid-column: 1 / -1;
+  margin: 0 0 12px;
+  color: #81758e;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Groupes de champs */
+form.offre-main .offre-section > p:has(label) {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  margin: 8px 0 12px;
+}
+
+form.offre-main .offre-section > p:has(label) br {
+  display: none;
+}
+
+/* Labels */
+form.offre-main label {
+  display: block;
+  color: #38294b;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* Champs */
+form.offre-main .offre-form-input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  margin: 0;
+  font-family: inherit;
+  font-size: 14px;
+  color: #35283f;
+  background: #faf8fc;
+  border: 1px solid #e4dbea;
+  border-radius: 11px;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+form.offre-main .offre-form-input::placeholder {
+  color: #aaa0b4;
+}
+
+form.offre-main .offre-form-input:hover {
+  border-color: #bca6d0;
+  background: #ffffff;
+}
+
+form.offre-main .offre-form-input:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: #7b2d8e;
+  box-shadow: 0 0 0 4px rgba(123, 45, 142, 0.11);
+}
+
+/* Zones de texte */
+form.offre-main textarea.offre-form-input {
+  min-height: 115px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+form.offre-main .offre-section > p:has(textarea) {
+  grid-column: 1 / -1;
+}
+
+/* Bouton de publication */
+form.offre-main button[type="submit"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 210px;
+  min-height: 48px;
+  padding: 13px 25px;
+  margin-top: 22px;
+  font-size: 14px;
+  font-weight: 750;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+form.offre-main button[type="submit"]:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(91, 45, 142, 0.2);
+}
+
+form.offre-main button[type="submit"]:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Messages */
+form.offre-main .offres-message {
+  margin-top: 15px;
+}
+
+/* Adaptation tablette et mobile */
+@media (max-width: 700px) {
+  form.offre-main {
+    padding: 22px 17px;
+    border-radius: 16px;
+  }
+
+  form.offre-main .offre-section {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 22px 0;
+  }
+
+  form.offre-main .offre-section h2,
+  form.offre-main .offre-section > p:not(:has(label)),
+  form.offre-main .offre-section > p:has(textarea) {
+    grid-column: 1;
+  }
+
+  .offres-page .page-heading h1 {
+    font-size: 25px;
+  }
+
+  form.offre-main button[type="submit"] {
+    width: 100%;
+  }
+}
