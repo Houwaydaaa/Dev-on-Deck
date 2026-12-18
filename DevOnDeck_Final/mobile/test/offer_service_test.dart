@@ -34,7 +34,7 @@ void main() {
       return http.Response(jsonEncode({
         'content': [offerJson],
         'last': true,
-      }), 200);
+      }), 200, headers: {'content-type': 'application/json; charset=utf-8'});
     });
 
     final offers = await OfferService(
@@ -47,7 +47,7 @@ void main() {
     final client = MockClient((request) async {
       expect(request.url.path, '/api/job-offers/mes-offres');
       expect(request.headers['Authorization'], 'Bearer jwt-test');
-      return http.Response(jsonEncode({'content': [offerJson], 'last': true}), 200);
+      return http.Response(jsonEncode({'content': [offerJson], 'last': true}), 200, headers: {'content-type': 'application/json; charset=utf-8'});
     });
     final offers = await OfferService(
       baseUrl: 'http://localhost:8081', client: client,
@@ -64,7 +64,7 @@ void main() {
       expect(body['titre'], 'Développeur Flutter');
       expect(body['typeContrat'], 'CDI');
       expect(body['dateLimite'], '2027-01-31');
-      return http.Response(jsonEncode(offerJson), 201);
+      return http.Response(jsonEncode(offerJson), 201, headers: {'content-type': 'application/json; charset=utf-8'});
     });
 
     final offer = await OfferService(
@@ -81,7 +81,7 @@ void main() {
     final client = MockClient((request) async {
       expect(request.method, 'PUT');
       expect(request.url.path, '/api/job-offers/12');
-      return http.Response(jsonEncode(offerJson), 200);
+      return http.Response(jsonEncode(offerJson), 200, headers: {'content-type': 'application/json; charset=utf-8'});
     });
     final offer = await OfferService(
       baseUrl: 'http://localhost:8081', client: client,

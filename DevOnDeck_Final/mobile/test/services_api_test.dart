@@ -42,7 +42,7 @@ void main() {
       final body = jsonDecode(request.body) as Map<String, dynamic>;
       expect(body['prenom'], 'Emna');
       expect(body.containsKey('email'), isFalse);
-      return http.Response('{"id":"profil-1"}', 201);
+      return http.Response('{"id":"profil-1"}', 201, headers: {'content-type': 'application/json; charset=utf-8'});
     });
 
     await ProfileService(baseUrl: 'http://localhost:8080', client: client)
@@ -94,7 +94,7 @@ void main() {
         'ville': 'Tunis', 'bio': 'Bio', 'description': 'Description',
         'competencesPrincipales': ['Java', 'Python'],
         'competencesSupplementaires': ['React'],
-      }), 200);
+      }), 200, headers: {'content-type': 'application/json; charset=utf-8'});
     });
     final profil = await ProfileService(baseUrl: 'http://localhost:8080', client: client)
         .lireProfil(session);
@@ -120,7 +120,7 @@ void main() {
       final body = jsonDecode(request.body) as Map<String, dynamic>;
       expect(body['description'], 'Mes projets');
       expect(body['competencesPrincipales'], ['Dart', 'Flutter']);
-      return http.Response('{}', 200);
+      return http.Response('{}', 200, headers: {'content-type': 'application/json; charset=utf-8'});
     });
     await ProfileService(baseUrl: 'http://localhost:8080', client: client)
         .modifierProfil(profil, session);
