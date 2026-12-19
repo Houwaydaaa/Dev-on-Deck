@@ -1,14 +1,34 @@
-
 import { useCallback, useEffect, useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import { useWorkspacePanels } from "./WorkspacePanels";
-import {
-  API_BASE_URL,
-  authHeaders,
-  DEMO_MODE,
-  readErrorMessage,
-} from "../services/api";
+import { API_BASE_URL, authHeaders, DEMO_MODE, readErrorMessage } from "../services/api";
 
+import {
+  Bell,
+  MessageCircle,
+  UserPlus,
+  ClipboardCheck,
+  Megaphone,
+  CheckCheck,
+  X,
+} from "lucide-react";
+function NotificationIcon({ type }: { type: string }) {
+  const Icon =
+    type === "MESSAGE"
+      ? MessageCircle
+      : type === "NOUVELLE_CANDIDATURE"
+        ? UserPlus
+        : type === "STATUT_CANDIDATURE"
+          ? ClipboardCheck
+          : type === "CONTACT"
+            ? Megaphone
+            : Bell;
+  return (
+    <span className="notification-icon">
+      <Icon size={18} />
+    </span>
+  );
+}
 interface NotificationItem {
   id: number;
   titre: string;
@@ -50,6 +70,7 @@ export default function NotificationsBell() {
 
   const [notifications, setNotifications] = useState<NotificationItem[]>([]);
   const [unreadCount, setUnreadCount] = useState(0);
+  const [ready, setReady] = useState(false);
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -80,6 +101,7 @@ export default function NotificationsBell() {
       const listData: unknown = await listResponse.json();
       const countData: unknown = await countResponse.json();
 
+      setReady(true);
       setNotifications(extractNotifications(listData));
 
       if (typeof countData === "number") {
@@ -93,9 +115,7 @@ export default function NotificationsBell() {
 
       setError("");
     } catch (err) {
-      setError(
-        err instanceof Error ? err.message : "Erreur de chargement des notifications.",
-      );
+      setError(err instanceof Error ? err.message : "Erreur de chargement des notifications.");
     }
   }, [user]);
 
@@ -115,13 +135,10 @@ export default function NotificationsBell() {
     setLoading(true);
 
     try {
-      const response = await fetch(
-        `${API_BASE_URL}/api/notifications/${id}/lue`,
-        {
-          method: "PATCH",
-          headers: authHeaders(),
-        },
-      );
+      const response = await fetch(`${API_BASE_URL}/api/notifications/${id}/lue`, {
+        method: "PATCH",
+        headers: authHeaders(),
+      });
 
       if (!response.ok) {
         throw new Error(
@@ -141,17 +158,17 @@ export default function NotificationsBell() {
     setLoading(true);
 
     try {
-      const response = await fetch(
-        `${API_BASE_URL}/api/notifications/lire-tout`,
-        {
-          method: "PATCH",
-          headers: authHeaders(),
-        },
-      );
+      const response = await fetch(`${API_BASE_URL}/api/notifications/lire-tout`, {
+        method: "PATCH",
+        headers: authHeaders(),
+      });
 
       if (!response.ok) {
         throw new Error(
-          await readErrorMessage(response, "Impossible de marquer toutes les notifications comme lues."),
+          await readErrorMessage(
+            response,
+            "Impossible de marquer toutes les notifications comme lues.",
+          ),
         );
       }
 
@@ -163,16 +180,17 @@ export default function NotificationsBell() {
     }
   };
 
-  if (
-  !user ||
-  DEMO_MODE ||
-  (user.role !== "developpeur" && user.role !== "organisation")
-) {
-  return null;
-}
+  if (!user || DEMO_MODE || (user.role !== "developpeur" && user.role !== "organisation")) {
+    return null;
+  }
 
   return (
-    <div className="notification-wrapper">
+    <div
+      className="notification-wrapper"
+      onKeyDown={(e) => {
+        if (e.key === "Escape") setOpen(false);
+      }}
+    >
       <button
         type="button"
         className="notification-trigger"
@@ -183,12 +201,10 @@ export default function NotificationsBell() {
           if (!open) void loadNotifications();
         }}
       >
-        <span aria-hidden="true">🔔</span>
+        <Bell size={21} color="#562882" />
 
         {unreadCount > 0 && (
-          <span className="notification-badge">
-            {unreadCount > 99 ? "99+" : unreadCount}
-          </span>
+          <span className="notification-badge">{unreadCount > 99 ? "99+" : unreadCount}</span>
         )}
       </button>
 
@@ -214,7 +230,7 @@ export default function NotificationsBell() {
                 onClick={() => setOpen(false)}
                 aria-label="Fermer"
               >
-                ×
+                <X size={20} />
               </button>
             </div>
 
@@ -225,7 +241,7 @@ export default function NotificationsBell() {
                 disabled={loading}
                 onClick={() => void markAllAsRead()}
               >
-                Tout marquer comme lu
+                <CheckCheck size={16} /> Tout marquer comme lu
               </button>
             )}
 
@@ -238,7 +254,7 @@ export default function NotificationsBell() {
             <div className="notification-list">
               {notifications.length === 0 ? (
                 <p className="notification-empty">
-                  Aucune notification pour le moment.
+                  {error ? "" : ready ? "Aucune notification pour le moment." : "Chargement…"}
                 </p>
               ) : (
                 notifications.map((notification) => (
@@ -246,12 +262,11 @@ export default function NotificationsBell() {
                     key={notification.id}
                     className={`notification-item${notification.lue ? "" : " is-unread"}`}
                   >
+                    <NotificationIcon type={notification.type} />
                     <div className="notification-item-content">
                       <div className="notification-item-title">
                         <strong>{notification.titre}</strong>
-                        {!notification.lue && (
-                          <span className="notification-unread-dot" />
-                        )}
+                        {!notification.lue && <span className="notification-unread-dot" />}
                       </div>
 
                       <p>{notification.message}</p>
@@ -261,23 +276,32 @@ export default function NotificationsBell() {
                       </time>
                     </div>
 
-                    {notification.type === "MESSAGE" && (
-                      <button type="button" className="notification-read-one" onClick={() => {
-                        setOpen(false);
-                        ouvrirPanel("messages");
-                        if (!notification.lue) void markAsRead(notification.id);
-                      }}>Ouvrir les messages</button>
-                    )}
-                    {!notification.lue && (
-                      <button
-                        type="button"
-                        className="notification-read-one"
-                        disabled={loading}
-                        onClick={() => void markAsRead(notification.id)}
-                      >
-                        Marquer comme lue
-                      </button>
-                    )}
+                    <div className="notification-actions">
+                      {notification.type === "MESSAGE" && (
+                        <button
+                          type="button"
+                          className="notification-read-one notification-open"
+                          disabled={loading}
+                          onClick={() => {
+                            setOpen(false);
+                            ouvrirPanel("messages");
+                            if (!notification.lue) void markAsRead(notification.id);
+                          }}
+                        >
+                          Ouvrir les messages
+                        </button>
+                      )}
+                      {!notification.lue && (
+                        <button
+                          type="button"
+                          className="notification-read-one"
+                          disabled={loading}
+                          onClick={() => void markAsRead(notification.id)}
+                        >
+                          Marquer comme lue
+                        </button>
+                      )}
+                    </div>
                   </article>
                 ))
               )}

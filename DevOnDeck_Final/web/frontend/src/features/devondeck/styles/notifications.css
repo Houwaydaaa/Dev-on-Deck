@@ -1,4 +1,3 @@
-
 .notification-wrapper {
   position: relative;
   display: flex;
@@ -55,8 +54,8 @@
   top: calc(100% + 12px);
   right: 0;
   z-index: 2;
-  width: min(390px, calc(100vw - 24px));
-  max-height: 520px;
+  width: min(430px, calc(100vw - 24px));
+  max-height: min(570px, calc(100dvh - 96px));
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -115,7 +114,10 @@
 }
 
 .notification-item {
-  padding: 14px 17px;
+  padding: 16px;
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 0 12px;
   border-bottom: 1px solid #f0edf4;
 }
 
@@ -149,13 +151,13 @@
 }
 
 .notification-item time {
-  color: #888;
+  color: #70647f;
   font-size: 11px;
 }
 
 .notification-read-one {
-  margin-top: 9px;
-  padding: 5px 0;
+  margin: 0;
+  padding: 8px 10px;
   border: 0;
   background: transparent;
   color: #633c98;
@@ -182,5 +184,73 @@
     position: fixed;
     top: 72px;
     right: 12px;
+  }
+}
+
+.notification-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  background: #eee9f5;
+  color: #603692;
+}
+.is-unread .notification-icon,
+.notification-actions .notification-open {
+  background: #653097;
+  color: white;
+}
+.notification-item-title {
+  overflow-wrap: anywhere;
+}
+.notification-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  grid-column: 1/-1;
+}
+.notification-actions:not(:empty) {
+  margin-top: 12px;
+}
+.notification-read-all,
+.notification-read-one {
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background: #fff;
+  border: 1px solid #ded3ee;
+  min-height: 36px;
+  transition: box-shadow 0.18s;
+}
+.notification-read-all {
+  padding: 8px 12px;
+  margin: 10px 16px;
+  background: #f6f1fd;
+  flex-shrink: 0;
+}
+.notification-panel button:enabled:hover,
+.notification-trigger:hover {
+  box-shadow: 0 2px 9px #52288633;
+}
+.notification-close {
+  padding: 7px;
+  border-radius: 10px;
+}
+.notification-list {
+  overscroll-behavior: contain;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .notification-panel,
+  .notification-item {
+    animation: notice-in 0.18s ease-out;
+  }
+  @keyframes notice-in {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
   }
 }
