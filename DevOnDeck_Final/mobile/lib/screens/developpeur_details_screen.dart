@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 import '../models/developer_search_profile.dart';
@@ -26,8 +25,7 @@ class DeveloppeurDetailsScreen extends StatefulWidget {
       _DeveloppeurDetailsScreenState();
 }
 
-class _DeveloppeurDetailsScreenState
-    extends State<DeveloppeurDetailsScreen> {
+class _DeveloppeurDetailsScreenState extends State<DeveloppeurDetailsScreen> {
   late final DeveloppeurRechercheService _service =
       widget.service ?? DeveloppeurRechercheService();
 
@@ -133,9 +131,8 @@ class _DeveloppeurDetailsScreenState
     return Wrap(
       spacing: 8,
       runSpacing: 8,
-      children: competences
-          .map((competence) => AppTag(texte: competence))
-          .toList(),
+      children:
+          competences.map((competence) => AppTag(texte: competence)).toList(),
     );
   }
 
@@ -221,17 +218,18 @@ class _DeveloppeurDetailsScreenState
     if (!mounted || contenu == null || contenu.trim().isEmpty) return;
     try {
       await NotificationService().envoyer(widget.session, id, contenu.trim());
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Notification envoyée.')));
+      if (mounted)
+        ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('Notification envoyée.')));
     } catch (e) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(e.toString())));
+      if (mounted)
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(e.toString())));
     }
   }
 
   Widget _construireFiche(DeveloperSearchProfile developpeur) {
-    final nomComplet =
-        '${developpeur.prenom} ${developpeur.nom}'.trim();
+    final nomComplet = '${developpeur.prenom} ${developpeur.nom}'.trim();
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(18, 20, 18, 30),
@@ -241,8 +239,7 @@ class _DeveloppeurDetailsScreenState
             children: [
               CircleAvatar(
                 radius: 36,
-                backgroundColor:
-                    AppColors.violet.withValues(alpha: 0.12),
+                backgroundColor: AppColors.violet.withValues(alpha: 0.12),
                 child: Text(
                   developpeur.prenom.isNotEmpty
                       ? developpeur.prenom[0].toUpperCase()
@@ -293,17 +290,31 @@ class _DeveloppeurDetailsScreenState
           ),
         ),
         const SizedBox(height: 14),
-        if (widget.session.role == UserRole.organisation && developpeur.utilisateurId != null) ...[
-          ElevatedButton.icon(
+        if (widget.session.role == UserRole.organisation &&
+            developpeur.utilisateurId != null) ...[
+          FilledButton.icon(
+            style: FilledButton.styleFrom(
+                backgroundColor: AppColors.violet,
+                minimumSize: const Size.fromHeight(52)),
             onPressed: () => Navigator.of(context).push(MaterialPageRoute(
-              builder: (_) => MessagesScreen(session: widget.session,
-                destinataireId: developpeur.utilisateurId, destinataireNom: nomComplet),
+              builder: (_) => MessagesScreen(
+                  session: widget.session,
+                  destinataireId: developpeur.utilisateurId,
+                  destinataireNom: nomComplet),
             )),
             icon: const Icon(Icons.chat_bubble_outline),
             label: const Text('Envoyer un message'),
           ),
-          OutlinedButton(onPressed: () => _notifier(developpeur.utilisateurId!),
-            child: const Text('Notifier')),
+          const SizedBox(height: 10),
+          OutlinedButton.icon(
+              style: OutlinedButton.styleFrom(
+                  minimumSize: const Size.fromHeight(50),
+                  foregroundColor: AppColors.violet,
+                  side: const BorderSide(color: AppColors.violet),
+                  backgroundColor: Colors.white),
+              icon: const Icon(Icons.notifications_active_outlined),
+              onPressed: () => _notifier(developpeur.utilisateurId!),
+              label: const Text('Notifier')),
           const SizedBox(height: 14),
         ],
         _section(
@@ -416,12 +427,18 @@ class _NotificationDialogState extends State<_NotificationDialog> {
   Widget build(BuildContext context) {
     return AlertDialog(
       title: const Text('Envoyer une notification'),
-      content: TextField(controller: _controller, maxLength: 400, maxLines: 3,
-        decoration: const InputDecoration(labelText: 'Votre notification')),
+      content: TextField(
+          controller: _controller,
+          maxLength: 400,
+          maxLines: 3,
+          decoration: const InputDecoration(labelText: 'Votre notification')),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(context), child: const Text('Annuler')),
-        ElevatedButton(onPressed: () => Navigator.pop(context, _controller.text),
-          child: const Text('Envoyer')),
+        TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Annuler')),
+        ElevatedButton(
+            onPressed: () => Navigator.pop(context, _controller.text),
+            child: const Text('Envoyer')),
       ],
     );
   }

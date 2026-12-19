@@ -21,7 +21,7 @@ import '../services/notification_service.dart';
 import '../models/notification_model.dart';
 
 
-// US-07-T05 : menu et navigation adaptÃ©s au rÃ´le connectÃ©.
+// US-07-T05 : menu et navigation adaptés au rôle connecté.
 class _Rubrique {
   final String titre;
   final IconData icone;
@@ -102,8 +102,8 @@ class _RoleHomeScreenState extends State<RoleHomeScreen> {
           _Rubrique('Tableau de bord', Icons.dashboard_outlined),
           _Rubrique('Publier une offre', Icons.add),
           _Rubrique('Mes offres', Icons.work_outline),
-          _Rubrique('Candidatures reÃ§ues', Icons.assignment_outlined),
-          _Rubrique('DÃ©veloppeurs', Icons.people_outline),
+          _Rubrique('Candidatures reçues', Icons.assignment_outlined),
+          _Rubrique('Développeurs', Icons.people_outline),
           _Rubrique('Messages', Icons.chat_bubble_outline),
         ];
       case UserRole.administrateur:
@@ -111,7 +111,7 @@ class _RoleHomeScreenState extends State<RoleHomeScreen> {
           _Rubrique('Tableau de bord', Icons.dashboard_outlined),
           _Rubrique('Gestion des comptes', Icons.people_outline),
           _Rubrique('Gestion des offres', Icons.work_outline),
-          _Rubrique('Supervision de lâ€™activitÃ©', Icons.monitor_heart_outlined),
+          _Rubrique('Supervision de l’activité', Icons.monitor_heart_outlined),
           _Rubrique('Statistiques', Icons.bar_chart_outlined),
         ];
     }
@@ -120,9 +120,9 @@ class _RoleHomeScreenState extends State<RoleHomeScreen> {
   List<int> get _onglets {
     switch (_session.role) {
       case UserRole.developpeur:
-        return const [0, 1, 2, 3];
+        return const [0, 1, 2, 3, 4];
       case UserRole.organisation:
-        return const [0, 2, 4];
+        return const [0, 2, 4, 5];
       case UserRole.administrateur:
         return const [0, 1, 2, 4];
     }
@@ -188,7 +188,7 @@ class _RoleHomeScreenState extends State<RoleHomeScreen> {
     try {
       await AuthService().deconnecter(_session);
     } catch (e) {
-      debugPrint('Erreur dÃ©connexion backend : $e');
+      debugPrint('Erreur déconnexion backend : $e');
     }
   }
 
@@ -370,7 +370,9 @@ void _naviguerVersNotification(NotificationModel notification) {
           : NavigationBar(
               selectedIndex: indexOnglet,
               labelBehavior:
-                  NavigationDestinationLabelBehavior.alwaysShow,
+                  MediaQuery.sizeOf(context).width < 460 && _session.role != UserRole.administrateur
+                      ? NavigationDestinationLabelBehavior.onlyShowSelected
+                      : NavigationDestinationLabelBehavior.alwaysShow,
               onDestinationSelected: (index) =>
                   _ouvrirRubrique(onglets[index]),
               destinations: [
@@ -389,6 +391,7 @@ void _naviguerVersNotification(NotificationModel notification) {
   }
 
   String _labelCourt(String titre) {
+
     if (titre == 'Tableau de bord') return 'Accueil';
     if (titre == 'Rechercher des offres') return 'Offres';
     if (titre == 'Mes candidatures') return 'Candidatures';
@@ -498,7 +501,7 @@ void _naviguerVersNotification(NotificationModel notification) {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       const Text(
-                        'Mode dÃ©mo',
+                        'Mode démo',
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
                           color: AppColors.nuit,
@@ -527,7 +530,7 @@ void _naviguerVersNotification(NotificationModel notification) {
                   color: Colors.white,
                 ),
                 title: const Text(
-                  'Se dÃ©connecter',
+                  'Se déconnecter',
                   style: TextStyle(color: Colors.white),
                 ),
                 onTap: _seDeconnecter,
@@ -554,7 +557,7 @@ void _naviguerVersNotification(NotificationModel notification) {
   Widget _tableauDeveloppeur() {
     return _pageScrollable([
       const Text(
-        'ESPACE DÃ‰VELOPPEUR',
+        'ESPACE DÉVELOPPEUR',
         style: TextStyle(
           fontSize: 12,
           color: AppColors.violet,
@@ -572,7 +575,7 @@ void _naviguerVersNotification(NotificationModel notification) {
       ),
       const SizedBox(height: 13),
       const Text(
-        'ComplÃ©tez votre profil professionnel, explorez les offres et gardez '
+        'Complétez votre profil professionnel, explorez les offres et gardez '
         'une vue claire sur vos candidatures.',
         style: TextStyle(
           color: AppColors.secondaire,
@@ -582,7 +585,7 @@ void _naviguerVersNotification(NotificationModel notification) {
       ),
       const SizedBox(height: 20),
       AppPrimaryButton(
-        texte: 'ComplÃ©ter mon profil',
+        texte: 'Compléter mon profil',
         icone: Icons.arrow_forward,
         onPressed: () => _ouvrirRubrique(1),
       ),
@@ -600,8 +603,8 @@ void _naviguerVersNotification(NotificationModel notification) {
       ('Informations personnelles', true),
       ('Titre professionnel', true),
       ('Localisation', true),
-      ('CompÃ©tences techniques', false),
-      ('ExpÃ©riences professionnelles', false),
+      ('Compétences techniques', false),
+      ('Expériences professionnelles', false),
     ];
 
     return AppCard(
@@ -628,14 +631,14 @@ void _naviguerVersNotification(NotificationModel notification) {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                '3 Ã©tapes sur 5',
+                '3 étapes sur 5',
                 style: TextStyle(
                   color: AppColors.nuit,
                   fontWeight: FontWeight.bold,
                 ),
               ),
               Text(
-                '60 % complÃ©tÃ©',
+                '60 % complété',
                 style: TextStyle(color: AppColors.secondaire),
               ),
             ],
@@ -679,7 +682,7 @@ void _naviguerVersNotification(NotificationModel notification) {
             ),
           const SizedBox(height: 15),
           _lien(
-            'Mettre Ã  jour mon profil',
+            'Mettre à jour mon profil',
             () => _ouvrirRubrique(1),
           ),
         ],
@@ -689,9 +692,9 @@ void _naviguerVersNotification(NotificationModel notification) {
 
   Widget _offresRecentes() {
     const offres = [
-      ('DÃ©veloppeuse front-end React', 'Studio Digital', 'Tunis', '92 % matching'),
-      ('DÃ©veloppeur full-stack TypeScript', 'Atlas Tech', 'Ariana', '87 % matching'),
-      ('DÃ©veloppeuse web junior', 'Nova Conseil', 'TÃ©lÃ©travail', '81 % matching'),
+      ('Développeuse front-end React', 'Studio Digital', 'Tunis', '92 % matching'),
+      ('Développeur full-stack TypeScript', 'Atlas Tech', 'Ariana', '87 % matching'),
+      ('Développeuse web junior', 'Nova Conseil', 'Télétravail', '81 % matching'),
     ];
 
     return AppCard(
@@ -699,7 +702,7 @@ void _naviguerVersNotification(NotificationModel notification) {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Text(
-            'Offres rÃ©centes',
+            'Offres récentes',
             style: TextStyle(
               fontSize: 21,
               color: AppColors.nuit,
@@ -708,7 +711,7 @@ void _naviguerVersNotification(NotificationModel notification) {
           ),
           const SizedBox(height: 5),
           const Text(
-            'Une sÃ©lection adaptÃ©e Ã  un profil front-end.',
+            'Une sélection adaptée à un profil front-end.',
             style: TextStyle(color: AppColors.secondaire),
           ),
           const SizedBox(height: 12),
@@ -726,7 +729,7 @@ void _naviguerVersNotification(NotificationModel notification) {
             ),
             const SizedBox(height: 5),
             Text(
-              '${offre.$2}  Â·  ${offre.$3}',
+              '${offre.$2}  ·  ${offre.$3}',
               style: const TextStyle(color: AppColors.secondaire),
             ),
             const SizedBox(height: 9),
@@ -741,9 +744,9 @@ void _naviguerVersNotification(NotificationModel notification) {
 
   Widget _candidatures() {
     const candidatures = [
-      ('DÃ©veloppeuse front-end', 'Studio Digital', 'Entretien planifiÃ©'),
-      ('DÃ©veloppeuse React', 'Atlas Tech', 'Profil en cours dâ€™Ã©tude'),
-      ('IntÃ©gratrice web', 'Nova Conseil', 'Candidature envoyÃ©e'),
+      ('Développeuse front-end', 'Studio Digital', 'Entretien planifié'),
+      ('Développeuse React', 'Atlas Tech', 'Profil en cours d’étude'),
+      ('Intégratrice web', 'Nova Conseil', 'Candidature envoyée'),
     ];
 
     return AppCard(
@@ -760,7 +763,7 @@ void _naviguerVersNotification(NotificationModel notification) {
           ),
           const SizedBox(height: 5),
           const Text(
-            'Votre suivi en un coup dâ€™Å“il.',
+            'Votre suivi en un coup d’œil.',
             style: TextStyle(color: AppColors.secondaire),
           ),
           const SizedBox(height: 12),
@@ -814,19 +817,19 @@ void _naviguerVersNotification(NotificationModel notification) {
         ? 'Publiez vos besoins, consultez vos offres et retrouvez les '
             'candidatures de vos futurs collaborateurs.'
         : 'Retrouvez les rubriques de gestion des comptes, des offres et '
-            'des indicateurs dâ€™activitÃ©.';
+            'des indicateurs d’activité.';
 
     final cards = organisation
         ? [
-            (1, 'Publier une offre', 'AccÃ©dez Ã  lâ€™espace de publication des offres.', Icons.add),
-            (2, 'Mes offres', 'Retrouvez les annonces publiÃ©es par votre organisation.', Icons.work_outline),
-            (3, 'Candidatures reÃ§ues', 'AccÃ©dez aux candidatures associÃ©es Ã  vos offres.', Icons.assignment_outlined),
-            (4, 'Rechercher des dÃ©veloppeurs', 'AccÃ©dez Ã  la recherche de profils selon les compÃ©tences.', Icons.people_outline),
+            (1, 'Publier une offre', 'Accédez à l’espace de publication des offres.', Icons.add),
+            (2, 'Mes offres', 'Retrouvez les annonces publiées par votre organisation.', Icons.work_outline),
+            (3, 'Candidatures reçues', 'Accédez aux candidatures associées à vos offres.', Icons.assignment_outlined),
+            (4, 'Rechercher des développeurs', 'Accédez à la recherche de profils selon les compétences.', Icons.people_outline),
           ]
         : [
-            (1, 'Gestion des comptes', 'AccÃ©dez Ã  la rubrique de gestion des utilisateurs.', Icons.people_outline),
-            (2, 'Gestion des offres', 'AccÃ©dez Ã  la rubrique de gestion des annonces.', Icons.work_outline),
-            (4, 'Statistiques', 'Consultez lâ€™espace prÃ©vu pour les indicateurs de la plateforme.', Icons.bar_chart_outlined),
+            (1, 'Gestion des comptes', 'Accédez à la rubrique de gestion des utilisateurs.', Icons.people_outline),
+            (2, 'Gestion des offres', 'Accédez à la rubrique de gestion des annonces.', Icons.work_outline),
+            (4, 'Statistiques', 'Consultez l’espace prévu pour les indicateurs de la plateforme.', Icons.bar_chart_outlined),
           ];
 
     return _pageScrollable([
@@ -850,8 +853,8 @@ void _naviguerVersNotification(NotificationModel notification) {
       const SizedBox(height: 10),
       Text(
         organisation
-            ? 'Pilotez vos recrutements depuis un espace clair et centralisÃ©.'
-            : 'Une vue dâ€™ensemble sur les espaces et les activitÃ©s de la plateforme.',
+            ? 'Pilotez vos recrutements depuis un espace clair et centralisé.'
+            : 'Une vue d’ensemble sur les espaces et les activités de la plateforme.',
         style: const TextStyle(
           color: AppColors.secondaire,
           height: 1.5,
@@ -913,7 +916,7 @@ void _naviguerVersNotification(NotificationModel notification) {
       ),
       const SizedBox(height: 25),
       const Text(
-        'AccÃ¨s rapides',
+        'Accès rapides',
         style: TextStyle(
           fontSize: 22,
           fontWeight: FontWeight.bold,
@@ -1058,8 +1061,8 @@ void _naviguerVersNotification(NotificationModel notification) {
             ),
             const SizedBox(height: 10),
             const Text(
-              'Cet espace sera complÃ©tÃ© lors de lâ€™intÃ©gration des autres '
-              'fonctionnalitÃ©s de lâ€™Ã©quipe.',
+              'Cet espace sera complété lors de l’intégration des autres '
+              'fonctionnalités de l’équipe.',
               style: TextStyle(
                 color: AppColors.secondaire,
                 height: 1.5,

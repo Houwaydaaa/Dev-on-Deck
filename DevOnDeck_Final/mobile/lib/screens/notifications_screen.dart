@@ -1,35 +1,37 @@
-
 import 'package:flutter/material.dart';
 
 import '../models/notification_model.dart';
 import '../models/user_session.dart';
 import '../services/notification_service.dart';
+import '../widgets/communication.dart';
 import '../theme/app_theme.dart';
 
 class NotificationsScreen extends StatefulWidget {
   final UserSession session;
+  final NotificationService? service;
   final ValueChanged<NotificationModel>? onNotificationTap;
 
   const NotificationsScreen({
     super.key,
     required this.session,
+    this.service,
     this.onNotificationTap,
   });
 
   @override
-  State<NotificationsScreen> createState() =>
-      _NotificationsScreenState();
+  State<NotificationsScreen> createState() => _NotificationsScreenState();
 }
 
 class _NotificationsScreenState extends State<NotificationsScreen> {
-  final NotificationService _service = NotificationService();
+  late final NotificationService _service =
+      widget.service ?? NotificationService();
 
   List<NotificationModel> _notifications = [];
+  bool _filtre = false;
   bool _loading = true;
   String? _error;
 
-  int get _nonLues =>
-      _notifications.where((n) => !n.lue).length;
+  int get _nonLues => _notifications.where((n) => !n.lue).length;
 
   @override
   void initState() {
@@ -44,8 +46,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     });
 
     try {
-      final notifications =
-          await _service.obtenirNotifications(widget.session);
+      final notifications = await _service.obtenirNotifications(widget.session);
 
       if (!mounted) return;
 
@@ -63,9 +64,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     }
   }
 
-  Future<void> _ouvrirNotification(
-    NotificationModel notification,
-  ) async {
+  Future<void> _ouvrirNotification(NotificationModel notification,
+      {bool ouvrir = true}) async {
     if (!notification.lue) {
       try {
         await _service.marquerCommeLue(
@@ -80,6 +80,10 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
 
     if (!mounted) return;
 
+    if (!ouvrir) {
+      await _charger();
+      return;
+    }
     Navigator.of(context).pop();
 
     widget.onNotificationTap?.call(notification);
@@ -90,33 +94,23 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
 
     try {
       await _service.toutMarquerCommeLu(widget.session);
-      await _charger();
+      if (mounted) await _charger();
     } catch (e) {
       _message('Impossible de mettre à jour les notifications.');
     }
   }
 
   void _message(String texte) {
+    if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text(texte)),
     );
   }
 
-  String _date(DateTime? date) {
-    if (date == null) return '';
-
-    final local = date.toLocal();
-
-    final jour = local.day.toString().padLeft(2, '0');
-    final mois = local.month.toString().padLeft(2, '0');
-    final heure = local.hour.toString().padLeft(2, '0');
-    final minute = local.minute.toString().padLeft(2, '0');
-
-    return '$jour/$mois/${local.year} à $heure:$minute';
-  }
-
   IconData _icone(String type) {
     switch (type) {
+      case 'MESSAGE':
+        return Icons.chat_bubble_outline_rounded;
       case 'NOUVELLE_CANDIDATURE':
         return Icons.person_add_alt_1;
 
@@ -132,7 +126,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Mes notifications'),
+        title: const Text('Notifications'),
         actions: [
           if (_nonLues > 0)
             TextButton(
@@ -207,22 +201,21 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     return RefreshIndicator(
       onRefresh: _charger,
       child: ListView(
+        physics: const AlwaysScrollableScrollPhysics(),
         padding: const EdgeInsets.all(16),
         children: [
-          Text(
-            '${_notifications.length} notification(s) · $_nonLues non lue(s)',
-            style: const TextStyle(
-              color: AppColors.secondaire,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
+          FiltresLecture(
+              nombre: _nonLues,
+              filtre: _filtre,
+              changer: (v) => setState(() => _filtre = v)),
           const SizedBox(height: 12),
-
-          for (final notification in _notifications)
+          if (_filtre && _nonLues == 0)
+            const Center(child: Text('Aucune notification non lue')),
+          for (final notification
+              in _notifications.where((n) => !_filtre || !n.lue))
             Card(
-              color: notification.lue
-                  ? Colors.white
-                  : AppColors.violetClair,
+              elevation: 0,
+              color: notification.lue ? AppColors.lavande : Colors.white,
               margin: const EdgeInsets.only(bottom: 12),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(15),
@@ -230,7 +223,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
               child: ListTile(
                 contentPadding: const EdgeInsets.all(14),
                 leading: CircleAvatar(
-                  backgroundColor: Colors.white,
+                  backgroundColor: AppColors.violetClair,
                   child: Icon(
                     _icone(notification.type),
                     color: AppColors.violet,
@@ -240,9 +233,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                   notification.titre,
                   style: TextStyle(
                     color: AppColors.nuit,
-                    fontWeight: notification.lue
-                        ? FontWeight.w500
-                        : FontWeight.bold,
+                    fontWeight:
+                        notification.lue ? FontWeight.w500 : FontWeight.bold,
                   ),
                 ),
                 subtitle: Padding(
@@ -251,14 +243,21 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(notification.message),
-                      const SizedBox(height: 8),
-                      Text(
-                        _date(notification.dateCreation),
-                        style: const TextStyle(
-                          fontSize: 12,
-                          color: AppColors.secondaire,
+                      if (!notification.lue)
+                        TextButton(
+                            onPressed: () => _ouvrirNotification(notification,
+                                ouvrir: false),
+                            child: const Text('Marquer comme lue')),
+                      if (notification.dateCreation != null) ...[
+                        const SizedBox(height: 8),
+                        Text(
+                          dateCourte(notification.dateCreation),
+                          style: const TextStyle(
+                            fontSize: 12,
+                            color: AppColors.secondaire,
+                          ),
                         ),
-                      ),
+                      ],
                     ],
                   ),
                 ),
