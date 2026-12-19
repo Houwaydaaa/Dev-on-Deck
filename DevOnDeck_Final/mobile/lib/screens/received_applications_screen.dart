@@ -124,8 +124,8 @@ class _ReceivedApplicationsScreenState
         SnackBar(
           content: Text(
             accepter
-                ? 'Candidature acceptÃ©e avec succÃ¨s.'
-                : 'Candidature refusÃ©e avec succÃ¨s.',
+                ? 'Candidature acceptée avec succès.'
+                : 'Candidature refusée avec succès.',
           ),
           backgroundColor: accepter
               ? Colors.green
@@ -308,7 +308,7 @@ class _ReceivedApplicationsScreenState
               ),
               const SizedBox(height: 9),
               const Text(
-                'Candidatures reÃ§ues',
+                'Candidatures reçues',
                 style: TextStyle(
                   color: AppColors.nuit,
                   fontSize: 27,
@@ -333,7 +333,7 @@ class _ReceivedApplicationsScreenState
                       const SizedBox(height: 12),
                       OutlinedButton(
                         onPressed: _load,
-                        child: const Text('RÃ©essayer'),
+                        child: const Text('Réessayer'),
                       ),
                     ],
                   ),
@@ -341,12 +341,12 @@ class _ReceivedApplicationsScreenState
               else if (_candidatures.isEmpty)
                 const AppCard(
                   child: Text(
-                    'Aucune candidature reÃ§ue pour le moment.',
+                    'Aucune candidature reçue pour le moment.',
                   ),
                 )
               else ...[
                 Text(
-                  '${_candidatures.length} candidature(s) reÃ§ue(s)',
+                  '${_candidatures.length} candidature(s) reçue(s)',
                   style: const TextStyle(
                     color: AppColors.secondaire,
                     fontWeight: FontWeight.w600,
