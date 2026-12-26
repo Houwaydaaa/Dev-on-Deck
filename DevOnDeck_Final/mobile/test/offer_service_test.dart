@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:devondeck_mobile/models/user_session.dart';
+import 'package:devondeck_mobile/models/auth/user_session.dart';
 import 'package:devondeck_mobile/services/offer_service.dart';
 
 void main() {

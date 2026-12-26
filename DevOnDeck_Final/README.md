@@ -3,7 +3,7 @@
 Ce dossier contient une seule version cohérente de DevOnDeck :
 
 - `web/frontend` : application Web React + TypeScript + TanStack Router ;
-- `web/backend` : API Spring Boot + PostgreSQL + authentification JWT ;
+- `backend` : API Spring Boot + PostgreSQL + authentification JWT ;
 - `mobile` : application Flutter.
 
 ## Parcours développeur conservé
@@ -20,7 +20,7 @@ Le profil et les compétences sont associés au compte identifié par le JWT. Le
 
 Consulter `web/README.md` pour la configuration détaillée. En résumé :
 
-- Backend : configurer PostgreSQL et les variables d'environnement à partir de `web/backend/.env.example`, puis lancer `mvnw.cmd spring-boot:run` depuis `web/backend` sous Windows.
+- Backend : configurer PostgreSQL et les variables d'environnement à partir de `backend/.env.example`, puis lancer `mvnw.cmd spring-boot:run` depuis `backend` sous Windows.
 - Web : lancer `npm install` puis `npm run dev` depuis `web/frontend`.
 - Mobile : lancer `flutter pub get` puis `flutter run` depuis `mobile`.
 
@@ -28,7 +28,7 @@ Consulter `web/README.md` pour la configuration détaillée. En résumé :
 
 - `web/docs/INTEGRATION.md` : architecture globale et fonctionnalités réunies.
 - `web/docs/INTEGRATION_PROFIL_COMPETENCES.md` : intégration détaillée du profil et des compétences.
-- `web/docs/migrations/2026-12-05_import_legacy_profile_skills.sql` : migration facultative des anciennes données de compétences, à examiner et sauvegarder avant exécution.
+- `backend/database/migrations/2026-12-05_import_legacy_profile_skills.sql` : migration facultative des anciennes données de compétences, à examiner et sauvegarder avant exécution.
 
 ## État des vérifications
 

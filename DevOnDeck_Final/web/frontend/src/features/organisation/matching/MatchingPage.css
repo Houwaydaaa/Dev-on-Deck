@@ -1,0 +1,568 @@
+/* Matching profils / offres (US-26, US-27) : mêmes couleurs et même police (Sora) que le reste de DevOnDeck. */
+.mt-page {
+  --mt-violet-nuit: #2a1450;
+  --mt-violet-panneau: #4a1f7a;
+  --mt-violet: #5b2d8e;
+  --mt-violet-vif: #7b2d8e;
+  --mt-corail: #c0394f;
+  --mt-peche: #ff9e8a;
+  --mt-fond: #f5f2f9;
+  --mt-bordure: #d9d0e8;
+  --mt-violet-clair: #e9e3f1;
+  --mt-texte: #1e1b2e;
+  --mt-secondaire: #6b6280;
+  --mt-erreur: #c62828;
+
+  width: 100%;
+  max-width: 1040px;
+  padding: 24px;
+  margin: 0 auto;
+  color: var(--mt-texte);
+}
+
+.mt-entete h1 {
+  margin: 0 0 6px;
+  font-size: 1.7rem;
+}
+
+.mt-entete p {
+  margin: 0 0 22px;
+  color: var(--mt-secondaire);
+}
+
+.mt-cache {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Panneau de choix de l'offre (même violet que le menu et la connexion) ---------- */
+.mt-panneau {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  gap: 18px;
+  padding: 22px 24px;
+  margin-bottom: 22px;
+  border-radius: 18px;
+  background: linear-gradient(
+    165deg,
+    var(--mt-violet-nuit) 0%,
+    var(--mt-violet-panneau) 55%,
+    var(--mt-violet-vif) 100%
+  );
+  color: #fff;
+}
+
+.mt-panneau::after {
+  content: "";
+  position: absolute;
+  right: -90px;
+  bottom: -110px;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(224, 86, 106, 0.5), transparent 70%);
+  pointer-events: none;
+}
+
+.mt-selecteur,
+.mt-requises {
+  position: relative;
+  z-index: 1;
+}
+
+.mt-selecteur label,
+.mt-requises p {
+  display: block;
+  margin: 0 0 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.mt-selecteur select {
+  width: 100%;
+  max-width: 520px;
+  padding: 12px 14px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--mt-texte);
+  font: inherit;
+}
+
+.mt-selecteur select:focus-visible {
+  outline: 3px solid var(--mt-peche);
+  outline-offset: 2px;
+}
+
+/* ---------- Chiffres clés ---------- */
+.mt-chiffres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 34px;
+  margin: 0 0 18px;
+}
+
+.mt-chiffres div {
+  padding-left: 12px;
+  border-left: 3px solid var(--mt-corail);
+}
+
+.mt-chiffres dt {
+  font-size: 0.8rem;
+  color: var(--mt-secondaire);
+}
+
+.mt-chiffres dd {
+  margin: 2px 0 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+/* ---------- Classement ---------- */
+.mt-liste {
+  display: grid;
+  gap: 14px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.mt-carte {
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr) auto;
+  gap: 16px 20px;
+  align-items: start;
+  padding: 18px 20px;
+  border: 1px solid var(--mt-bordure);
+  border-left: 5px solid var(--mt-bordure);
+  border-radius: 16px;
+  background: #fff;
+}
+
+.mt-carte--podium-1 {
+  border-left-color: var(--mt-corail);
+  box-shadow: 0 10px 28px rgba(91, 45, 142, 0.14);
+}
+
+.mt-carte--podium-2,
+.mt-carte--podium-3 {
+  border-left-color: var(--mt-violet-vif);
+}
+
+.mt-carte--chargement {
+  min-height: 150px;
+  border-left-color: var(--mt-violet-clair);
+  background: linear-gradient(90deg, #fff 0%, var(--mt-fond) 50%, #fff 100%);
+  background-size: 200% 100%;
+  animation: mt-pulsation 1.4s ease-in-out infinite;
+}
+
+@keyframes mt-pulsation {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.mt-rang {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 48px;
+  padding: 6px 4px;
+  border: 2px solid var(--mt-bordure);
+  border-radius: 14px;
+  color: var(--mt-violet);
+  text-align: center;
+}
+
+.mt-rang-numero {
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.mt-rang-ex {
+  font-size: 0.62rem;
+  font-weight: 600;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.mt-carte--podium-1 .mt-rang {
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--mt-violet), var(--mt-corail));
+  color: #fff;
+}
+
+.mt-carte--podium-1 .mt-rang-numero {
+  font-size: 1.25rem;
+}
+
+.mt-carte--podium-2 .mt-rang,
+.mt-carte--podium-3 .mt-rang {
+  border-color: var(--mt-violet-vif);
+}
+
+.mt-corps {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.mt-identite {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mt-avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--mt-violet), var(--mt-violet-vif));
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.mt-nom {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.mt-sous-titre {
+  margin: 2px 0 0;
+  color: var(--mt-secondaire);
+  font-size: 0.9rem;
+}
+
+.mt-ville::before {
+  content: " – ";
+}
+
+.mt-barre {
+  height: 8px;
+  border-radius: 99px;
+  background: var(--mt-violet-clair);
+  overflow: hidden;
+}
+
+.mt-barre span {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--mt-violet), var(--mt-corail));
+}
+
+.mt-compte {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--mt-secondaire);
+}
+
+/* ---------- Badges de compétences ---------- */
+.mt-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.mt-badge {
+  position: relative;
+  padding: 5px 11px;
+  border-radius: 99px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.mt-badge--ok {
+  background: var(--mt-violet-clair);
+  color: var(--mt-violet);
+}
+
+.mt-badge--ok::before {
+  content: "✓ ";
+}
+
+.mt-badge--manque {
+  border: 1px dashed var(--mt-corail);
+  background: #fff;
+  color: var(--mt-corail);
+}
+
+.mt-badge--requise {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.mt-badges--clair {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- Score ---------- */
+.mt-score {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+}
+
+.mt-niveau {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--mt-secondaire);
+  text-align: center;
+}
+
+.mt-niveau--grand {
+  font-size: 1.1rem;
+  color: var(--mt-texte);
+  text-align: left;
+}
+
+.mt-jauge {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.mt-jauge svg {
+  position: absolute;
+  inset: 0;
+}
+
+.mt-jauge-piste {
+  stroke: var(--mt-violet-clair);
+}
+
+.mt-jauge-arc {
+  transition: stroke-dashoffset 0.6s ease;
+}
+
+.mt-jauge-valeur {
+  position: relative;
+  font-weight: 700;
+  color: var(--mt-texte);
+}
+
+.mt-jauge-valeur small {
+  font-size: 0.55em;
+  margin-left: 1px;
+}
+
+/* ---------- Actions ---------- */
+.mt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 4px;
+}
+
+.mt-bouton {
+  display: inline-block;
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--mt-violet), var(--mt-corail));
+  color: #fff;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.mt-bouton--discret {
+  background: var(--mt-violet-clair);
+  color: var(--mt-violet);
+}
+
+.mt-lien {
+  color: var(--mt-violet);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.mt-bouton:focus-visible,
+.mt-lien:focus-visible,
+.mt-fermer:focus-visible {
+  outline: 3px solid var(--mt-violet-vif);
+  outline-offset: 2px;
+}
+
+/* ---------- Messages (chargement, erreur, vide) ---------- */
+.mt-message {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  padding: 18px 20px;
+  margin: 0 0 18px;
+  border: 1px solid var(--mt-bordure);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.mt-message p {
+  margin: 0;
+}
+
+.mt-message--erreur {
+  border-color: #f0b8b8;
+  background: #fdf0f0;
+  color: var(--mt-erreur);
+}
+
+.mt-vide {
+  margin: 0;
+  color: var(--mt-secondaire);
+  font-size: 0.9rem;
+}
+
+/* ---------- Fenêtre d'analyse détaillée ---------- */
+.mt-voile {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(42, 20, 80, 0.55);
+}
+
+.mt-dialogue {
+  display: grid;
+  gap: 18px;
+  width: min(100%, 620px);
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  padding: 22px;
+  border-radius: 18px;
+  background: #fff;
+}
+
+.mt-dialogue-entete {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mt-dialogue-entete h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.mt-fermer {
+  margin-left: auto;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--mt-violet-clair);
+  color: var(--mt-violet);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.mt-dialogue-score {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.mt-calcul {
+  margin: 6px 0 0;
+  font-size: 0.9rem;
+}
+
+.mt-offre-ref {
+  margin: 4px 0 0;
+  font-size: 0.82rem;
+  color: var(--mt-secondaire);
+}
+
+.mt-colonnes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 6px;
+}
+
+.mt-colonnes h3 {
+  margin: 0 0 10px;
+  font-size: 0.95rem;
+}
+
+.mt-dialogue-pied {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 640px) {
+  .mt-page {
+    padding: 16px;
+  }
+
+  .mt-carte {
+    grid-template-columns: 52px minmax(0, 1fr);
+    padding: 16px;
+  }
+
+  .mt-score {
+    grid-column: 1 / -1;
+    grid-auto-flow: column;
+    justify-content: start;
+    justify-items: start;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .mt-niveau {
+    text-align: left;
+  }
+
+  .mt-colonnes {
+    grid-template-columns: 1fr;
+  }
+
+  .mt-dialogue-score {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mt-jauge-arc {
+    transition: none;
+  }
+
+  .mt-carte--chargement {
+    animation: none;
+  }
+}

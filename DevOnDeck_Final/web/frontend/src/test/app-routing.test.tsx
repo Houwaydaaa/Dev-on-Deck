@@ -18,7 +18,11 @@ describe("App routing", () => {
   it("matches the developer offers list and detail routes", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
 
-    expect(router.matchRoutes("/developpeur/offres").at(-1)?.routeId).toBe("/_app/developpeur/offres/");
-    expect(router.matchRoutes("/developpeur/offres/3").at(-1)?.routeId).toBe("/_app/developpeur/offres/$id");
+    expect(router.matchRoutes("/developpeur/offres").at(-1)?.routeId).toBe(
+      "/_app/developpeur/offres/",
+    );
+    expect(router.matchRoutes("/developpeur/offres/3").at(-1)?.routeId).toBe(
+      "/_app/developpeur/offres/$id",
+    );
   });
 });

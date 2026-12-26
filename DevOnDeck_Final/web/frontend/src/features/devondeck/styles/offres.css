@@ -66,3 +66,26 @@
   .offre-sidebar { position: static; }
   .offres-search { flex-direction: column; }
 }
+.saved-search-action {
+  display: flex;
+  justify-content: flex-start;
+  margin: -12px 0 26px;
+}
+
+.offres-save-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 22px;
+  min-height: 44px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, #5b2d8e, #c0394f);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+

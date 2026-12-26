@@ -4,8 +4,8 @@
 
 | Dossier d'origine | Repris dans |
 |---|---|
-| `Dev-on-Deck_organise` — backend d'authentification (JWT, liste noire, 401, CORS) | `web/backend` (`JwtService`, `JwtAuthenticationFilter`, `SecurityConfig`, `AuthController`) |
-| `Projet_DevOnDeck` — inscriptions développeur / organisation (backend, React, Flutter) | `web/backend` (entités, `InscriptionService`), `web/frontend/.../auth`, `mobile/lib/screens/inscription_*` |
+| `Dev-on-Deck_organise` — backend d'authentification (JWT, liste noire, 401, CORS) | `backend` (`JwtService`, `JwtAuthenticationFilter`, `SecurityConfig`, `AuthController`) |
+| `Projet_DevOnDeck` — inscriptions développeur / organisation (backend, React, Flutter) | `backend` (entités, `InscriptionService`), `web/frontend/.../auth`, `mobile/lib/screens/inscription_*` |
 | `DevOnDeck_Web` — espaces par rôle, menus, profil développeur (React) | `web/frontend` (base de l'application) |
 | `DevOnDeck_Mobile_Connexion_SpringBoot_TestLocal` — mobile Flutter (la plus complète des deux versions mobiles) | `mobile/` |
 | `DevOnDeck_Mobile (2)` | Remplacé par la version TestLocal (identique + mode test) |
@@ -16,7 +16,7 @@
 |---|---|
 | `devondeck/dev-on-deck-frontend` (React JSX : liste, recherche, pagination, détail) | `web/frontend/src/features/devondeck/offres/` (TypeScript), routes `/developpeur/offres` et `/developpeur/offres/$id` |
 | `devondeck/flutter` (écrans `offers_screen`, `offer_details_screen`) | `mobile/lib/screens/offers_screen.dart`, `offer_details_screen.dart`, `models/offer.dart`, `services/offer_service.dart` |
-| `devondeck/dev-on-deck-backend` (squelette Spring Boot vide, sans API d'offres) | non repris : remplacé par `OffreEmploi*` dans `web/backend` |
+| `devondeck/dev-on-deck-backend` (squelette Spring Boot vide, sans API d'offres) | non repris : remplacé par `OffreEmploi*` dans `backend` |
 
 - Le backend n'implémentait pas `/api/job-offers` alors que le web et le mobile l'appelaient : il est maintenant fourni
   (`GET /api/job-offers?page&size` et `GET /api/job-offers/{id}`, JWT requis). Les 12 offres de `offers.js` sont insérées

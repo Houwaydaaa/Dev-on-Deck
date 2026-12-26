@@ -5,9 +5,9 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 import '../config/api_config.dart';
-import '../models/candidature.dart';
-import '../models/candidature_recue.dart';
-import '../models/user_session.dart';
+import 'package:devondeck_mobile/models/shared/candidature.dart';
+import 'package:devondeck_mobile/models/organization/candidature_recue.dart';
+import 'package:devondeck_mobile/models/auth/user_session.dart';
 import 'api_exception.dart';
 
 class CandidatureService {

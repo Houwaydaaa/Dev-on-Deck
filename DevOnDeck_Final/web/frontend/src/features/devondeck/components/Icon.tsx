@@ -48,7 +48,23 @@ const icons = {
 
 export type IconName = keyof typeof icons;
 
-export default function Icon({ name, size = 20, className = "" }: { name: IconName; size?: number; className?: string }) {
+export default function Icon({
+  name,
+  size = 20,
+  className = "",
+}: {
+  name: IconName;
+  size?: number;
+  className?: string;
+}) {
   const Component = icons[name] ?? icons.home;
-  return <Component className={className} aria-hidden="true" width={size} height={size} strokeWidth={1.8} />;
+  return (
+    <Component
+      className={className}
+      aria-hidden="true"
+      width={size}
+      height={size}
+      strokeWidth={1.8}
+    />
+  );
 }

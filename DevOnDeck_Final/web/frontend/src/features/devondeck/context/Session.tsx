@@ -1,22 +1,20 @@
-import { useCallback, useEffect, useState, type ReactNode } from "react";
+﻿import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { AuthProvider, type CurrentUserInput } from "./AuthContext";
-import PreviewSession from "./PreviewSession";
 import {
   API_BASE_URL,
-  DEMO_MODE,
   clearSession,
   getStoredToken,
   getStoredUser,
   isTokenExpired,
   tokenExpiration,
   sessionRemembered,
-  storeSession,
+  storeSession
 } from "../services/api";
 
 /**
- * Session réelle : le token JWT (stocké par la page de connexion) est vérifié auprès du backend
- * avec GET /api/auth/me, puis le compte alimente tout le site (rôles, menus, redirections).
- * Avec VITE_DEMO_MODE=true : mode démonstration (sélecteur de rôle, sans connexion).
+ * Session réelle : le token JWT est vérifié auprès du backend
+ * avec GET /api/auth/me. Le compte authentifié alimente les rôles,
+ * les menus et les redirections de toute l'application.
  */
 function ServerSession({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<CurrentUserInput | null>(null);
@@ -36,13 +34,19 @@ function ServerSession({ children }: { children: ReactNode }) {
         clearSession(); // token refusé (révoqué, compte supprimé…)
         return null;
       })
-      .then((data) => { if (active) setUser(data); })
+      .then((data) => {
+        if (active) setUser(data);
+      })
       .catch(() => {
         // Serveur injoignable : on garde le compte mémorisé à la connexion plutôt que de déconnecter.
         if (active) setUser(getStoredUser());
       })
-      .finally(() => { if (active) setReady(true); });
-    return () => { active = false; };
+      .finally(() => {
+        if (active) setReady(true);
+      });
+    return () => {
+      active = false;
+    };
   }, []);
 
   // Renouvellement avant expiration, uniquement tant qu'une session est active.
@@ -61,7 +65,8 @@ function ServerSession({ children }: { children: ReactNode }) {
       enCours = true;
       try {
         const response = await fetch(`${API_BASE_URL}/api/auth/renouveler`, {
-          method: "POST", headers: { Authorization: `Bearer ${token}` },
+          method: "POST",
+          headers: { Authorization: `Bearer ${token}` },
         });
         // Une déconnexion ou une autre session a pu intervenir pendant l'appel.
         if (!actif || getStoredToken() !== token) return;
@@ -69,18 +74,24 @@ function ServerSession({ children }: { children: ReactNode }) {
           clearSession();
           setUser(null);
         } else if (response.ok) {
-          const data = await response.json() as { token: string; user: CurrentUserInput };
+          const data = (await response.json()) as { token: string; user: CurrentUserInput };
           if (actif && getStoredToken() === token && data.token && data.user) {
             storeSession(data.token, data.user, sessionRemembered());
             setUser(data.user);
           }
         }
-      } catch { /* Réessai au prochain intervalle. */ }
-      finally { enCours = false; }
+      } catch {
+        /* Réessai au prochain intervalle. */
+      } finally {
+        enCours = false;
+      }
     }
     const timer = window.setInterval(verifierSession, 30000);
     void verifierSession();
-    return () => { actif = false; window.clearInterval(timer); };
+    return () => {
+      actif = false;
+      window.clearInterval(timer);
+    };
   }, [user]);
 
   const onSignIn = useCallback((token: string, nextUser: CurrentUserInput, remember: boolean) => {
@@ -114,5 +125,5 @@ function ServerSession({ children }: { children: ReactNode }) {
 }
 
 export default function Session({ children }: { children: ReactNode }) {
-  return DEMO_MODE ? <PreviewSession>{children}</PreviewSession> : <ServerSession>{children}</ServerSession>;
+  return <ServerSession>{children}</ServerSession>;
 }

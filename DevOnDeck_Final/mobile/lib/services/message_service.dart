@@ -1,8 +1,8 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import '../config/api_config.dart';
-import '../models/user_session.dart';
-import '../models/message_model.dart';
+import 'package:devondeck_mobile/models/auth/user_session.dart';
+import 'package:devondeck_mobile/models/shared/message_model.dart';
 
 class MessageService {
   Map<String, String> _headers(UserSession session) => {

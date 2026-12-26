@@ -1,7 +1,7 @@
-import { useCallback, useEffect, useState } from "react";
+﻿import { useCallback, useEffect, useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import { useWorkspacePanels } from "./WorkspacePanels";
-import { API_BASE_URL, authHeaders, DEMO_MODE, readErrorMessage } from "../services/api";
+import { API_BASE_URL, authHeaders, readErrorMessage } from "../services/api";
 
 import {
   Bell,
@@ -76,7 +76,7 @@ export default function NotificationsBell() {
   const [error, setError] = useState("");
 
   const loadNotifications = useCallback(async () => {
-    if (!user || DEMO_MODE) return;
+    if (!user) return;
 
     try {
       const headers = authHeaders();
@@ -120,7 +120,7 @@ export default function NotificationsBell() {
   }, [user]);
 
   useEffect(() => {
-    if (!user || DEMO_MODE) return;
+    if (!user) return;
 
     void loadNotifications();
 
@@ -180,7 +180,7 @@ export default function NotificationsBell() {
     }
   };
 
-  if (!user || DEMO_MODE || (user.role !== "developpeur" && user.role !== "organisation")) {
+  if (!user || (user.role !== "developpeur" && user.role !== "organisation")) {
     return null;
   }
 
@@ -312,3 +312,4 @@ export default function NotificationsBell() {
     </div>
   );
 }
+

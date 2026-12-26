@@ -1,4 +1,5 @@
-﻿.developpeurs-page {
+﻿
+.developpeurs-page {
   width: 100%;
   padding: 24px;
 }
@@ -87,6 +88,24 @@
   font-weight: 700;
 }
 
+/* Photo dans les détails du développeur */
+.developpeur-avatar-image {
+  display: block;
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--border-color, #e2e8f0);
+}
+
+/* Avatar avec initiales dans les détails */
+.developpeur-avatar-details {
+  width: 72px;
+  height: 72px;
+  font-size: 1.25rem;
+}
+
 .developpeur-card h2 {
   margin: 0 0 4px;
   font-size: 1.05rem;
@@ -144,6 +163,7 @@
   cursor: pointer;
 }
 
+/* Adaptation aux petits écrans */
 @media (max-width: 600px) {
   .developpeurs-page {
     padding: 16px;
@@ -153,5 +173,8 @@
     align-items: flex-start;
     flex-direction: column;
   }
-}
 
+  .developpeur-card-top {
+    align-items: flex-start;
+  }
+}

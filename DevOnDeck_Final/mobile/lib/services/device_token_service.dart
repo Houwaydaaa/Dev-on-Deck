@@ -6,7 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
 import '../config/api_config.dart';
-import '../models/user_session.dart';
+import 'package:devondeck_mobile/models/auth/user_session.dart';
 
 class DeviceTokenService {
   String get _baseUrl => ApiConfig.baseUrl;

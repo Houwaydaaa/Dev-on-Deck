@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:devondeck_mobile/models/offer.dart';
+import 'package:devondeck_mobile/models/shared/offer.dart';
 
 void main() {
   test('Offer.fromJson lit les champs renvoyés par /api/job-offers', () {

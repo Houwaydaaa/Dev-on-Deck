@@ -1,4 +1,4 @@
-
+﻿
 import { useEffect, useState } from "react";
 import { Link, Outlet, useLocation, useNavigate } from "@tanstack/react-router";
 import { useAuth } from "../context/AuthContext";
@@ -9,7 +9,6 @@ import NotificationsBell from "./NotificationsBell";
 import { Button } from "@/components/ui/button";
 import Icon from "./Icon";
 import logo from "@/assets/devondeck-logo.png";
-import { DEMO_MODE } from "../services/api";
 
 /** Mise en page réutilisée par les trois espaces : sidebar desktop, hamburger mobile. */
 export default function AppLayout() {
@@ -19,10 +18,12 @@ export default function AppLayout() {
 
   const pathname = useLocation({ select: (l) => l.pathname });
 
+  // Fermer automatiquement le menu mobile lors d'un changement de page.
   useEffect(() => {
     setMenuOpen(false);
   }, [pathname]);
 
+  // Permettre de fermer le menu mobile avec la touche Échap.
   useEffect(() => {
     if (!menuOpen) return;
 
@@ -65,22 +66,23 @@ export default function AppLayout() {
               <span>{roleLabel}</span>
             </div>
 
-            {/* US-23 : notifications pour le développeur et l'organisation */}
+            {/* Notifications pour le développeur et l'organisation. */}
             <NotificationsBell />
 
-            {!DEMO_MODE && (
-              <button
-                type="button"
-                className="logout-button"
-                onClick={async () => {
-                  await signOut();
-                  await navigate({ to: "/connexion" });
-                }}
-              >
-                <Icon name="arrow" size={16} />
-                <span>Déconnexion</span>
-              </button>
-            )}
+            {/* Déconnexion : retour à l'accueil public après suppression de la session. */}
+            <button
+              type="button"
+              className="logout-button"
+              onClick={async () => {
+                await signOut();
+
+                // L'utilisateur déconnecté revient sur la page d'accueil publique.
+                await navigate({ to: "/" });
+              }}
+            >
+              <Icon name="arrow" size={16} />
+              <span>Déconnexion</span>
+            </button>
           </div>
         </header>
 

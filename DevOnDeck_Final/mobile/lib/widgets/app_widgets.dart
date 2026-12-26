@@ -48,7 +48,7 @@ class AppCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(18),
         boxShadow: [
           BoxShadow(
-            color: AppColors.violet.withOpacity(0.07),
+            color: AppColors.violet.withValues(alpha: 0.07),
             blurRadius: 28,
             offset: const Offset(0, 10),
           ),
@@ -118,7 +118,7 @@ class AppPrimaryButton extends StatelessWidget {
         borderRadius: BorderRadius.circular(14),
         boxShadow: [
           BoxShadow(
-            color: AppColors.violet.withOpacity(0.28),
+            color: AppColors.violet.withValues(alpha: 0.28),
             blurRadius: 24,
             offset: const Offset(0, 10),
           ),

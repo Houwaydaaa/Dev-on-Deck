@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:devondeck_mobile/models/developer_profile.dart';
+import 'package:devondeck_mobile/models/developer/developer_profile.dart';
 
 void main() {
   test('les champs obligatoires sont validés', () {

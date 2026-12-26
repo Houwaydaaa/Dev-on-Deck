@@ -5,9 +5,15 @@ export const Route = createFileRoute("/inscription")({
   head: () => ({
     meta: [
       { title: "Inscription — DevOnDeck" },
-      { name: "description", content: "Créez votre compte développeur ou organisation sur DevOnDeck." },
+      {
+        name: "description",
+        content: "Créez votre compte développeur ou organisation sur DevOnDeck.",
+      },
       { property: "og:title", content: "Inscription — DevOnDeck" },
-      { property: "og:description", content: "Créez votre compte développeur ou organisation sur DevOnDeck." },
+      {
+        property: "og:description",
+        content: "Créez votre compte développeur ou organisation sur DevOnDeck.",
+      },
     ],
   }),
   component: Inscription,

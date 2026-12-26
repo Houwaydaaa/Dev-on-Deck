@@ -2,7 +2,7 @@
 
 | Dossier | Technologie | Rôle |
 |---|---|---|
-| `backend/` | Spring Boot 4 + PostgreSQL + JWT | API : inscription, connexion, profil développeur |
+| `../backend/` | Spring Boot 4 + PostgreSQL + JWT | API : inscription, connexion, profil développeur |
 | `frontend/` | React 19 + TanStack Router (Vite) | Connexion, inscriptions, espaces par rôle, profil |
 | `docs/` | — | Schéma SQL, maquettes, diagrammes de conception, journal des corrections |
 
@@ -13,16 +13,16 @@ La partie mobile (`../mobile`) utilise **le même backend**.
 Prérequis : Java 21, PostgreSQL (base `devondeck_db` créée vide).
 
 ```bash
-cd backend
+cd ../backend
 export DB_PASSWORD=...        # mot de passe PostgreSQL
 export JWT_SECRET=...         # 32 caractères minimum
 # Windows PowerShell : $env:DB_PASSWORD="..." ; $env:JWT_SECRET="..."
-./mvnw spring-boot:run        # http://localhost:8080
+./mvnw spring-boot:run        # http://localhost:8081
 ```
 
 Les tables sont créées automatiquement et les 24 gouvernorats insérés au démarrage.
 Pour créer un compte administrateur : définir aussi `ADMIN_EMAIL` et `ADMIN_PASSWORD`.
-Voir `backend/.env.example` pour toutes les variables.
+Voir `../backend/.env.example` pour toutes les variables.
 
 ### API
 
@@ -52,7 +52,7 @@ npm run build
 Parcours : `/connexion`, `/inscription` (onglets Développeur / Organisation), puis redirection
 vers `/developpeur`, `/organisation` ou `/administrateur` selon le rôle.
 
-Variables (`frontend/.env.example`) : `VITE_API_BASE_URL` (défaut `http://localhost:8080`) et
+Variables (`frontend/.env.example`) : `VITE_API_BASE_URL` (défaut `http://localhost:8081`) et
 `VITE_DEMO_MODE=true` pour le mode démonstration sans backend (sélecteur de rôle).
 
 ## Style

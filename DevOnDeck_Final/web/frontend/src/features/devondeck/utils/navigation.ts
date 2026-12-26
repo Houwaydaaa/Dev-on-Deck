@@ -24,13 +24,19 @@ export const NAVIGATION: Record<Role, NavItem[]> = {
     { path: "/organisation/offres", label: "Mes offres", icon: "briefcase", end: true },
     { path: "/organisation/candidatures", label: "Candidatures reçues", icon: "clipboard" },
     { path: "/organisation/developpeurs", label: "Développeurs", icon: "users" },
+    { path: "/organisation/matching", label: "Matching", icon: "chart" },
     { path: "/organisation", label: "Messages", icon: "messages", panel: "messages" },
   ],
   [ROLES.ADMINISTRATEUR]: [
     { path: "/administrateur", label: "Tableau de bord", icon: "home", end: true },
     { path: "/administrateur/comptes", label: "Gestion des comptes", icon: "users" },
     { path: "/administrateur/offres", label: "Gestion des offres", icon: "briefcase" },
-    { path: "/administrateur", label: "Supervision de l’activité", icon: "activity", panel: "activity" },
+    {
+      path: "/administrateur",
+      label: "Supervision de l’activité",
+      icon: "activity",
+      panel: "activity",
+    },
     { path: "/administrateur/statistiques", label: "Statistiques", icon: "chart" },
   ],
 };

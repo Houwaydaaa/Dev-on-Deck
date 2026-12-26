@@ -1,3 +1,4 @@
+
 import {
   API_BASE_URL,
   authHeaders,
@@ -7,10 +8,14 @@ import {
 
 import type { Developpeur } from "./types";
 
+// Vérifie la réponse du serveur et récupère un développeur.
 async function traiterReponse(response: Response): Promise<Developpeur> {
   if (!response.ok) {
     throw new Error(
-      await readErrorMessage(response, "Impossible de récupérer le profil.")
+      await readErrorMessage(
+        response,
+        "Impossible de récupérer le profil.",
+      ),
     );
   }
 
@@ -23,6 +28,7 @@ async function traiterReponse(response: Response): Promise<Developpeur> {
   return data;
 }
 
+// Récupère la liste complète des développeurs.
 export async function listerDeveloppeurs(): Promise<Developpeur[]> {
   const response = await fetch(`${API_BASE_URL}/api/developpeurs`, {
     method: "GET",
@@ -34,7 +40,10 @@ export async function listerDeveloppeurs(): Promise<Developpeur[]> {
 
   if (!response.ok) {
     throw new Error(
-      await readErrorMessage(response, "Impossible de charger les développeurs.")
+      await readErrorMessage(
+        response,
+        "Impossible de charger les développeurs.",
+      ),
     );
   }
 
@@ -47,9 +56,12 @@ export async function listerDeveloppeurs(): Promise<Developpeur[]> {
   return data;
 }
 
-
-export async function rechercherDeveloppeurs(competences: string): Promise<Developpeur[]> {
+// Recherche des développeurs selon leurs compétences.
+export async function rechercherDeveloppeurs(
+  competences: string,
+): Promise<Developpeur[]> {
   const params = new URLSearchParams({ competences });
+
   const response = await fetch(
     `${API_BASE_URL}/api/developpeurs/recherche?${params.toString()}`,
     {
@@ -58,12 +70,15 @@ export async function rechercherDeveloppeurs(competences: string): Promise<Devel
         ...authHeaders(),
         Accept: "application/json",
       },
-    }
+    },
   );
 
   if (!response.ok) {
     throw new Error(
-      await readErrorMessage(response, "Impossible de rechercher les développeurs.")
+      await readErrorMessage(
+        response,
+        "Impossible de rechercher les développeurs.",
+      ),
     );
   }
 
@@ -75,14 +90,21 @@ export async function rechercherDeveloppeurs(competences: string): Promise<Devel
 
   return data;
 }
-export async function obtenirDeveloppeur(id: number): Promise<Developpeur> {
-  const response = await fetch(`${API_BASE_URL}/api/developpeurs/${id}`, {
-    method: "GET",
-    headers: {
-      ...authHeaders(),
-      Accept: "application/json",
+
+// Récupère les détails d'un développeur à partir de son identifiant.
+export async function obtenirDeveloppeur(
+  id: number,
+): Promise<Developpeur> {
+  const response = await fetch(
+    `${API_BASE_URL}/api/developpeurs/${id}`,
+    {
+      method: "GET",
+      headers: {
+        ...authHeaders(),
+        Accept: "application/json",
+      },
     },
-  });
+  );
 
   return traiterReponse(response);
 }

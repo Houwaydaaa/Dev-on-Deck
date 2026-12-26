@@ -3,12 +3,23 @@ import { useNavigate } from "@tanstack/react-router";
 import styles from "./Inscription.module.css";
 import Champ, { classeErreur } from "./Champ";
 import gouvernorats from "./gouvernorats";
-import { validerOrganisation, type ErreursOrganisation, type ValeursOrganisation } from "./validation";
+import {
+  validerOrganisation,
+  type ErreursOrganisation,
+  type ValeursOrganisation,
+} from "./validation";
 import { API_BASE_URL, readJson } from "../services/api";
 
 const VIDE: ValeursOrganisation = {
-  nomOrganisation: "", prenomContact: "", nomContact: "", emailContact: "",
-  adresse: "", ville: "", region: "", motDePasse: "", confirmation: "",
+  nomOrganisation: "",
+  prenomContact: "",
+  nomContact: "",
+  emailContact: "",
+  adresse: "",
+  ville: "",
+  region: "",
+  motDePasse: "",
+  confirmation: "",
 };
 
 /** US-04 : inscription organisation (POST /inscription/organisation). */
@@ -22,7 +33,11 @@ export default function InscriptionOrganisation() {
 
   function changer(champ: keyof ValeursOrganisation, valeur: string) {
     setV((prev) => ({ ...prev, [champ]: valeur }));
-    setErreurs((prev) => { const suite = { ...prev }; delete suite[champ]; return suite; });
+    setErreurs((prev) => {
+      const suite = { ...prev };
+      delete suite[champ];
+      return suite;
+    });
   }
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
@@ -41,7 +56,9 @@ export default function InscriptionOrganisation() {
         body: JSON.stringify(corps),
       });
       if (!response.ok) {
-        const data = await readJson<{ message?: string; fieldErrors?: ErreursOrganisation }>(response);
+        const data = await readJson<{ message?: string; fieldErrors?: ErreursOrganisation }>(
+          response,
+        );
         const message = data?.message ?? "Inscription impossible. Veuillez réessayer.";
         if (response.status === 409) setErreurs((prev) => ({ ...prev, emailContact: message }));
         else if (data?.fieldErrors) setErreurs((prev) => ({ ...prev, ...data.fieldErrors }));
@@ -56,11 +73,21 @@ export default function InscriptionOrganisation() {
     }
   }
 
-  const champ = (id: keyof ValeursOrganisation, label: string, placeholder: string, type = "text", auto = "off") => (
+  const champ = (
+    id: keyof ValeursOrganisation,
+    label: string,
+    placeholder: string,
+    type = "text",
+    auto = "off",
+  ) => (
     <Champ id={id} label={label} erreur={erreurs[id]}>
       <input
-        id={id} type={type} autoComplete={auto} placeholder={placeholder}
-        className={classeErreur(erreurs[id])} value={v[id]}
+        id={id}
+        type={type}
+        autoComplete={auto}
+        placeholder={placeholder}
+        className={classeErreur(erreurs[id])}
+        value={v[id]}
         onChange={(ev) => changer(id, ev.target.value)}
       />
     </Champ>
@@ -72,7 +99,13 @@ export default function InscriptionOrganisation() {
       <p className={styles["intro"]}>Quelques informations, puis vous publierez vos postes.</p>
 
       <form onSubmit={handleSubmit} noValidate>
-        {champ("nomOrganisation", "Nom de l'organisation", "Entreprise, startup ou association", "text", "organization")}
+        {champ(
+          "nomOrganisation",
+          "Nom de l'organisation",
+          "Entreprise, startup ou association",
+          "text",
+          "organization",
+        )}
         <div className={styles["row"]}>
           {champ("prenomContact", "Prénom du contact", "Prénom", "text", "given-name")}
           {champ("nomContact", "Nom du contact", "Nom", "text", "family-name")}
@@ -83,28 +116,55 @@ export default function InscriptionOrganisation() {
           {champ("ville", "Ville", "Tunis")}
           <Champ id="region" label="État / Région" erreur={erreurs.region}>
             <select
-              id="region" className={classeErreur(erreurs.region)} value={v.region}
+              id="region"
+              className={classeErreur(erreurs.region)}
+              value={v.region}
               onChange={(ev) => changer("region", ev.target.value)}
             >
               <option value="">-- Choisir --</option>
-              {gouvernorats.map((g) => <option key={g} value={g}>{g}</option>)}
+              {gouvernorats.map((g) => (
+                <option key={g} value={g}>
+                  {g}
+                </option>
+              ))}
             </select>
           </Champ>
         </div>
         <div className={styles["row"]}>
-          {champ("motDePasse", "Mot de passe", "8 caractères, majuscule, minuscule, chiffre", "password", "new-password")}
-          {champ("confirmation", "Confirmer le mot de passe", "Répétez le mot de passe", "password", "new-password")}
+          {champ(
+            "motDePasse",
+            "Mot de passe",
+            "8 caractères, majuscule, minuscule, chiffre",
+            "password",
+            "new-password",
+          )}
+          {champ(
+            "confirmation",
+            "Confirmer le mot de passe",
+            "Répétez le mot de passe",
+            "password",
+            "new-password",
+          )}
         </div>
 
-        {erreurGenerale && <p className={styles["alerte"]} role="alert">{erreurGenerale}</p>}
+        {erreurGenerale && (
+          <p className={styles["alerte"]} role="alert">
+            {erreurGenerale}
+          </p>
+        )}
 
         <div className={styles["buttons"]}>
           <button type="submit" className={styles["submitButton"]} disabled={enCours}>
             {enCours ? "Inscription en cours…" : "S'inscrire"}
           </button>
           <button
-            type="button" className={styles["resetButton"]}
-            onClick={() => { setV(VIDE); setErreurs({}); setErreurGenerale(""); }}
+            type="button"
+            className={styles["resetButton"]}
+            onClick={() => {
+              setV(VIDE);
+              setErreurs({});
+              setErreurGenerale("");
+            }}
           >
             Réinitialiser
           </button>
@@ -115,7 +175,9 @@ export default function InscriptionOrganisation() {
         <div className={styles["overlay"]}>
           <div className={styles["popup"]} role="dialog" aria-modal="true">
             <h3>Inscription enregistrée !</h3>
-            <p>Merci {inscrit.prenom}, le compte de {inscrit.organisation} a bien été créé.</p>
+            <p>
+              Merci {inscrit.prenom}, le compte de {inscrit.organisation} a bien été créé.
+            </p>
             <button onClick={() => void navigate({ to: "/connexion" })}>Se connecter</button>
           </div>
         </div>

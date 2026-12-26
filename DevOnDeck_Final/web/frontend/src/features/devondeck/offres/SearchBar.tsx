@@ -1,4 +1,3 @@
-
 import { useState, type FormEvent } from "react";
 import Icon from "../components/Icon";
 
@@ -43,11 +42,7 @@ export default function SearchBar({ onSearch }: SearchBarProps) {
         <Icon name="search" size={16} /> Rechercher
       </button>
 
-      <button
-        type="button"
-        className="button button--quiet"
-        onClick={reinitialiser}
-      >
+      <button type="button" className="button button--quiet" onClick={reinitialiser}>
         Réinitialiser
       </button>
     </form>

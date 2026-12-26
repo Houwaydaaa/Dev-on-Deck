@@ -1,12 +1,10 @@
-import type { CurrentUserInput } from "../context/AuthContext";
+﻿import type { CurrentUserInput } from "../context/AuthContext";
 
 /** URL du backend Spring Boot (variable VITE_API_BASE_URL, sinon le port local par défaut). */
-export const API_BASE_URL = String(import.meta.env["VITE_API_BASE_URL"] || "http://localhost:8080")
+export const API_BASE_URL = String(import.meta.env["VITE_API_BASE_URL"] || "http://localhost:8081")
   .trim()
   .replace(/\/$/, "");
 
-/** Mode démonstration (sélecteur de rôle, aucune connexion) : VITE_DEMO_MODE=true. */
-export const DEMO_MODE = String(import.meta.env["VITE_DEMO_MODE"] || "").toLowerCase() === "true";
 
 const TOKEN_KEY = "token";
 const USER_KEY = "user";
@@ -14,8 +12,16 @@ const USER_KEY = "user";
 function stores(): Storage[] {
   if (typeof window === "undefined") return [];
   const found: Storage[] = [];
-  try { found.push(window.localStorage); } catch { /* stockage indisponible */ }
-  try { found.push(window.sessionStorage); } catch { /* stockage indisponible */ }
+  try {
+    found.push(window.localStorage);
+  } catch {
+    /* stockage indisponible */
+  }
+  try {
+    found.push(window.sessionStorage);
+  } catch {
+    /* stockage indisponible */
+  }
   return found;
 }
 
@@ -25,7 +31,9 @@ export function getStoredToken(): string | null {
     try {
       const value = store.getItem(TOKEN_KEY);
       if (value) return value;
-    } catch { /* ignoré */ }
+    } catch {
+      /* ignoré */
+    }
   }
   return null;
 }
@@ -35,7 +43,9 @@ export function getStoredUser(): CurrentUserInput | null {
     try {
       const value = store.getItem(USER_KEY);
       if (value) return JSON.parse(value) as CurrentUserInput;
-    } catch { /* ignoré */ }
+    } catch {
+      /* ignoré */
+    }
   }
   return null;
 }
@@ -46,7 +56,9 @@ export function clearSession(): void {
     try {
       store.removeItem(TOKEN_KEY);
       store.removeItem(USER_KEY);
-    } catch { /* ignoré */ }
+    } catch {
+      /* ignoré */
+    }
   }
 }
 
@@ -57,7 +69,9 @@ export function storeSession(token: string, user: CurrentUserInput, remember: bo
     const store = remember ? window.localStorage : window.sessionStorage;
     store.setItem(TOKEN_KEY, token);
     store.setItem(USER_KEY, JSON.stringify(user));
-  } catch { /* stockage indisponible : la session durera seulement jusqu'au rechargement */ }
+  } catch {
+    /* stockage indisponible : la session durera seulement jusqu'au rechargement */
+  }
 }
 
 /** Lit la date d'expiration (« exp ») dans le payload du JWT. La signature n'est vérifiée que par le serveur. */
@@ -79,8 +93,11 @@ export function isTokenExpired(token: string): boolean {
 }
 
 export function sessionRemembered(): boolean {
-  try { return !!window.localStorage.getItem(TOKEN_KEY); }
-  catch { return false; }
+  try {
+    return !!window.localStorage.getItem(TOKEN_KEY);
+  } catch {
+    return false;
+  }
 }
 
 export function authHeaders(): Record<string, string> {
@@ -104,3 +121,4 @@ export async function readErrorMessage(response: Response, fallback: string): Pr
   const data = await readJson<{ message?: unknown }>(response);
   return typeof data?.message === "string" && data.message ? data.message : fallback;
 }
+

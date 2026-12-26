@@ -1,48 +1,115 @@
-# DevOnDeck Mobile (Flutter)
+﻿# DevOnDeck Mobile (Flutter)
 
-Application mobile DevOnDeck : inscription, connexion JWT, espaces par rôle et profil développeur.
-Elle utilise le même backend Spring Boot que le site web (`../web/backend`) et la même charte
-graphique (palette de `Projet_DevOnDeck`).
+Application mobile DevOnDeck développée avec Flutter.
+Elle utilise le backend Spring Boot commun aux applications Web et Mobile.
 
-## Écrans
+## Fonctionnalités
 
-| Écran | Fichier |
+### Authentification
+- Connexion avec JWT.
+- Inscription développeur.
+- Inscription organisation.
+- Navigation selon le rôle de l'utilisateur.
+
+### Espace Développeur
+- Création du profil.
+- Consultation des offres.
+- Consultation et suivi des candidatures.
+- Recherche et matching.
+- Messagerie et notifications.
+
+### Espace Organisation
+- Gestion des offres.
+- Consultation des candidatures reçues.
+- Recherche de développeurs.
+- Matching et messagerie.
+
+### Espace Administrateur
+- Consultation des comptes développeurs et organisations.
+- Suspension et réactivation des comptes.
+- Consultation et gestion des offres.
+- Fermeture et suppression des offres selon les règles métier.
+- Consultation des statistiques générales.
+
+## Architecture du projet
+
+| Dossier | Description |
 |---|---|
-| Connexion (`POST /api/auth/login`) | `lib/screens/login_screen.dart` |
-| Inscription développeur (`POST /inscription/developpeur`) | `lib/screens/inscription_developpeur_screen.dart` |
-| Inscription organisation (`POST /inscription/organisation`) | `lib/screens/inscription_organisation_screen.dart` |
-| Espaces développeur / organisation / administrateur | `lib/screens/role_home_screen.dart` |
-| Offres d'emploi (`GET /api/job-offers`) | `lib/screens/offers_screen.dart`, `offer_details_screen.dart` |
-| Création du profil développeur (`POST /profil`, JWT) | `lib/screens/create_profile_screen.dart` |
+| lib/config | Configuration de l'API |
+| lib/models | Modèles de données |
+| lib/screens | Interfaces de l'application |
+| lib/screens/admin | Interfaces administrateur |
+| lib/services | Services API et communication backend |
+| lib/theme | Thème graphique |
+| lib/widgets | Composants réutilisables |
+| assets | Logos et ressources graphiques |
+| test | Tests automatisés |
 
-## Lancer
+## Backend
 
-Démarrer d'abord le backend (voir `../README.md`), puis :
+Le backend Spring Boot doit être démarré avant l'application mobile.
+
+URL API par défaut :
+`http://localhost:8081`
+
+Principales routes administrateur :
+- GET `/api/admin/comptes`
+- PATCH `/api/admin/comptes/{id}/statut`
+- GET `/api/admin/offres`
+- PATCH `/api/admin/offres/{id}/statut`
+- DELETE `/api/admin/offres/{id}`
+- GET `/api/admin/statistiques`
+
+Les routes administrateur nécessitent une authentification avec un compte ayant le rôle ADMINISTRATEUR.
+
+## Installation et lancement
+
+Récupérer les dépendances :
 
 ```bash
 flutter pub get
-# Chrome / Windows / iOS simulateur
-flutter run -d chrome --dart-define=API_BASE_URL=http://localhost:8080
-# Émulateur Android (10.0.2.2 = le PC) : valeur par défaut
-flutter run
-# Téléphone réel : l'adresse IP du PC
-flutter run --dart-define=API_BASE_URL=http://192.168.1.20:8080
 ```
 
-Sous Windows, `lancer_web.bat` ouvre l'application dans Chrome.
+### Chrome / Windows
 
-### Mode démonstration (sans backend)
+```bash
+flutter run -d chrome --dart-define=API_BASE_URL=http://localhost:8081
+```
+
+### Émulateur Android
+
+```bash
+flutter run --dart-define=API_BASE_URL=http://10.0.2.2:8081
+```
+
+### Téléphone Android réel
+
+Remplacer `192.168.1.20` par l'adresse IP locale du PC :
+
+```bash
+flutter run --dart-define=API_BASE_URL=http://192.168.1.20:8081
+```
+
+## Mode démonstration
+
+Pour lancer l'application sans connexion au backend :
 
 ```bash
 flutter run -d chrome --dart-define=DEMO_MODE=true
 ```
 
-La page de connexion affiche alors, sous le formulaire, trois boutons « Tester : … » qui ouvrent
-chaque espace avec des données fictives ; le profil n'est pas enregistré.
+Le mode démonstration utilise des données fictives.
 
-## Tests
+## Vérification du projet
+
+Analyser le code :
 
 ```bash
 flutter analyze
+```
+
+Exécuter les tests :
+
+```bash
 flutter test
 ```

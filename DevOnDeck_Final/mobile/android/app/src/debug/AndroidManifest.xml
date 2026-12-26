@@ -5,7 +5,7 @@
     -->
     <uses-permission android:name="android.permission.INTERNET"/>
     <!-- CORRECTION : Android 9+ bloque le HTTP (non chiffré) par défaut, donc
-         http://10.0.2.2:8080 échouait. Autorisé en DEBUG uniquement ; en
+         http://10.0.2.2:8081 échouait. Autorisé en DEBUG uniquement ; en
          production il faudra utiliser HTTPS. -->
     <application android:usesCleartextTraffic="true"/>
 </manifest>

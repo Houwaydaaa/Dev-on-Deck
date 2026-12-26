@@ -1,4 +1,3 @@
-
 /** Offre d'emploi telle que renvoyée par GET /api/job-offers. */
 export interface Offre {
   id: number;

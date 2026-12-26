@@ -22,7 +22,8 @@ export function normalizeRole(role: unknown): Role | null {
     .replace(/[\u0300-\u036f]/g, "")
     .replace(/^role[_-]/, "");
   if (["developpeur", "developer", "dev"].includes(key)) return ROLES.DEVELOPPEUR;
-  if (["organisation", "organization", "entreprise", "org"].includes(key)) return ROLES.ORGANISATION;
+  if (["organisation", "organization", "entreprise", "org"].includes(key))
+    return ROLES.ORGANISATION;
   if (["admin", "administrateur", "administrator"].includes(key)) return ROLES.ADMINISTRATEUR;
   return null;
 }

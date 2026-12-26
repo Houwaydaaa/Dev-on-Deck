@@ -10,32 +10,41 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AppRouteImport } from './routes/_app'
+import { Route as AppRouteRouteImport } from './routes/_app/route'
 import { Route as AccesRefuseRouteImport } from './routes/acces-refuse'
 import { Route as ConnexionRouteImport } from './routes/connexion'
+import { Route as DeveloppeursRouteImport } from './routes/developpeurs'
 import { Route as InscriptionRouteImport } from './routes/inscription'
-import { Route as AppAdministrateurIndexRouteImport } from './routes/_app.administrateur.index'
-import { Route as AppDeveloppeurIndexRouteImport } from './routes/_app.developpeur.index'
-import { Route as AppDeveloppeurCandidaturesRouteImport } from './routes/_app.developpeur.candidatures'
-import { Route as AppOrganisationIndexRouteImport } from './routes/_app.organisation.index'
-import { Route as AppOrganisationCandidaturesRouteImport } from './routes/_app.organisation.candidatures'
-import { Route as AppOrganisationDeveloppeursRouteImport } from './routes/_app.organisation.developpeurs'
-import { Route as AppDeveloppeurOffresIndexRouteImport } from './routes/_app.developpeur.offres.index'
-import { Route as AppDeveloppeurOffresIdRouteImport } from './routes/_app.developpeur.offres.$id'
-import { Route as AppDeveloppeurProfilCreationRouteImport } from './routes/_app.developpeur.profil.creation'
-import { Route as AppOrganisationDeveloppeursIndexRouteImport } from './routes/_app.organisation.developpeurs.index'
-import { Route as AppOrganisationDeveloppeursIdRouteImport } from './routes/_app.organisation.developpeurs.$id'
-import { Route as AppOrganisationOffresIndexRouteImport } from './routes/_app.organisation.offres.index'
-import { Route as AppOrganisationOffresNouvelleRouteImport } from './routes/_app.organisation.offres.nouvelle'
-import { Route as AppOrganisationOffresIdCandidaturesRouteImport } from './routes/_app.organisation.offres.$id.candidatures'
-import { Route as AppOrganisationOffresIdModifierRouteImport } from './routes/_app.organisation.offres.$id.modifier'
+import { Route as OffresRouteImport } from './routes/offres'
+import { Route as DeveloppeursIdRouteImport } from './routes/developpeurs.$id'
+import { Route as OffresIdRouteImport } from './routes/offres.$id'
+import { Route as AppAdministrateurIndexRouteImport } from './routes/_app/administrateur/index'
+import { Route as AppAdministrateurComptesRouteImport } from './routes/_app/administrateur/comptes'
+import { Route as AppAdministrateurOffresRouteImport } from './routes/_app/administrateur/offres'
+import { Route as AppAdministrateurStatistiquesRouteImport } from './routes/_app/administrateur/statistiques'
+import { Route as AppDeveloppeurIndexRouteImport } from './routes/_app/developpeur/index'
+import { Route as AppDeveloppeurCandidaturesRouteImport } from './routes/_app/developpeur/candidatures'
+import { Route as AppDeveloppeurRecherchesSauvegardeesRouteImport } from './routes/_app/developpeur/recherches-sauvegardees'
+import { Route as AppOrganisationIndexRouteImport } from './routes/_app/organisation/index'
+import { Route as AppOrganisationCandidaturesRouteImport } from './routes/_app/organisation/candidatures'
+import { Route as AppOrganisationDeveloppeursRouteRouteImport } from './routes/_app/organisation/developpeurs/route'
+import { Route as AppOrganisationMatchingRouteImport } from './routes/_app/organisation/matching'
+import { Route as AppDeveloppeurOffresIndexRouteImport } from './routes/_app/developpeur/offres/index'
+import { Route as AppDeveloppeurOffresIdRouteImport } from './routes/_app/developpeur/offres/$id'
+import { Route as AppDeveloppeurProfilCreationRouteImport } from './routes/_app/developpeur/profil/creation'
+import { Route as AppOrganisationDeveloppeursIndexRouteImport } from './routes/_app/organisation/developpeurs/index'
+import { Route as AppOrganisationDeveloppeursIdRouteImport } from './routes/_app/organisation/developpeurs/$id'
+import { Route as AppOrganisationOffresIndexRouteImport } from './routes/_app/organisation/offres/index'
+import { Route as AppOrganisationOffresNouvelleRouteImport } from './routes/_app/organisation/offres/nouvelle'
+import { Route as AppOrganisationOffresIdCandidaturesRouteImport } from './routes/_app/organisation/offres/$id/candidatures'
+import { Route as AppOrganisationOffresIdModifierRouteImport } from './routes/_app/organisation/offres/$id/modifier'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AppRoute = AppRouteImport.update({
+const AppRouteRoute = AppRouteRouteImport.update({
   id: '/_app',
   getParentRoute: () => rootRouteImport,
 } as any)
@@ -49,106 +58,163 @@ const ConnexionRoute = ConnexionRouteImport.update({
   path: '/connexion',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DeveloppeursRoute = DeveloppeursRouteImport.update({
+  id: '/developpeurs',
+  path: '/developpeurs',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const InscriptionRoute = InscriptionRouteImport.update({
   id: '/inscription',
   path: '/inscription',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OffresRoute = OffresRouteImport.update({
+  id: '/offres',
+  path: '/offres',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DeveloppeursIdRoute = DeveloppeursIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => DeveloppeursRoute,
+} as any)
+const OffresIdRoute = OffresIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => OffresRoute,
+} as any)
 const AppAdministrateurIndexRoute = AppAdministrateurIndexRouteImport.update({
   id: '/administrateur/',
   path: '/administrateur/',
-  getParentRoute: () => AppRoute,
+  getParentRoute: () => AppRouteRoute,
 } as any)
+const AppAdministrateurComptesRoute =
+  AppAdministrateurComptesRouteImport.update({
+    id: '/administrateur/comptes',
+    path: '/administrateur/comptes',
+    getParentRoute: () => AppRouteRoute,
+  } as any)
+const AppAdministrateurOffresRoute = AppAdministrateurOffresRouteImport.update({
+  id: '/administrateur/offres',
+  path: '/administrateur/offres',
+  getParentRoute: () => AppRouteRoute,
+} as any)
+const AppAdministrateurStatistiquesRoute =
+  AppAdministrateurStatistiquesRouteImport.update({
+    id: '/administrateur/statistiques',
+    path: '/administrateur/statistiques',
+    getParentRoute: () => AppRouteRoute,
+  } as any)
 const AppDeveloppeurIndexRoute = AppDeveloppeurIndexRouteImport.update({
   id: '/developpeur/',
   path: '/developpeur/',
-  getParentRoute: () => AppRoute,
+  getParentRoute: () => AppRouteRoute,
 } as any)
 const AppDeveloppeurCandidaturesRoute =
   AppDeveloppeurCandidaturesRouteImport.update({
     id: '/developpeur/candidatures',
     path: '/developpeur/candidatures',
-    getParentRoute: () => AppRoute,
+    getParentRoute: () => AppRouteRoute,
+  } as any)
+const AppDeveloppeurRecherchesSauvegardeesRoute =
+  AppDeveloppeurRecherchesSauvegardeesRouteImport.update({
+    id: '/developpeur/recherches-sauvegardees',
+    path: '/developpeur/recherches-sauvegardees',
+    getParentRoute: () => AppRouteRoute,
   } as any)
 const AppOrganisationIndexRoute = AppOrganisationIndexRouteImport.update({
   id: '/organisation/',
   path: '/organisation/',
-  getParentRoute: () => AppRoute,
+  getParentRoute: () => AppRouteRoute,
 } as any)
 const AppOrganisationCandidaturesRoute =
   AppOrganisationCandidaturesRouteImport.update({
     id: '/organisation/candidatures',
     path: '/organisation/candidatures',
-    getParentRoute: () => AppRoute,
+    getParentRoute: () => AppRouteRoute,
   } as any)
-const AppOrganisationDeveloppeursRoute =
-  AppOrganisationDeveloppeursRouteImport.update({
+const AppOrganisationDeveloppeursRouteRoute =
+  AppOrganisationDeveloppeursRouteRouteImport.update({
     id: '/organisation/developpeurs',
     path: '/organisation/developpeurs',
-    getParentRoute: () => AppRoute,
+    getParentRoute: () => AppRouteRoute,
   } as any)
+const AppOrganisationMatchingRoute = AppOrganisationMatchingRouteImport.update({
+  id: '/organisation/matching',
+  path: '/organisation/matching',
+  getParentRoute: () => AppRouteRoute,
+} as any)
 const AppDeveloppeurOffresIndexRoute =
   AppDeveloppeurOffresIndexRouteImport.update({
     id: '/developpeur/offres/',
     path: '/developpeur/offres/',
-    getParentRoute: () => AppRoute,
+    getParentRoute: () => AppRouteRoute,
   } as any)
 const AppDeveloppeurOffresIdRoute = AppDeveloppeurOffresIdRouteImport.update({
   id: '/developpeur/offres/$id',
   path: '/developpeur/offres/$id',
-  getParentRoute: () => AppRoute,
+  getParentRoute: () => AppRouteRoute,
 } as any)
 const AppDeveloppeurProfilCreationRoute =
   AppDeveloppeurProfilCreationRouteImport.update({
     id: '/developpeur/profil/creation',
     path: '/developpeur/profil/creation',
-    getParentRoute: () => AppRoute,
+    getParentRoute: () => AppRouteRoute,
   } as any)
 const AppOrganisationDeveloppeursIndexRoute =
   AppOrganisationDeveloppeursIndexRouteImport.update({
     id: '/',
     path: '/',
-    getParentRoute: () => AppOrganisationDeveloppeursRoute,
+    getParentRoute: () => AppOrganisationDeveloppeursRouteRoute,
   } as any)
 const AppOrganisationDeveloppeursIdRoute =
   AppOrganisationDeveloppeursIdRouteImport.update({
     id: '/$id',
     path: '/$id',
-    getParentRoute: () => AppOrganisationDeveloppeursRoute,
+    getParentRoute: () => AppOrganisationDeveloppeursRouteRoute,
   } as any)
 const AppOrganisationOffresIndexRoute =
   AppOrganisationOffresIndexRouteImport.update({
     id: '/organisation/offres/',
     path: '/organisation/offres/',
-    getParentRoute: () => AppRoute,
+    getParentRoute: () => AppRouteRoute,
   } as any)
 const AppOrganisationOffresNouvelleRoute =
   AppOrganisationOffresNouvelleRouteImport.update({
     id: '/organisation/offres/nouvelle',
     path: '/organisation/offres/nouvelle',
-    getParentRoute: () => AppRoute,
+    getParentRoute: () => AppRouteRoute,
   } as any)
 const AppOrganisationOffresIdCandidaturesRoute =
   AppOrganisationOffresIdCandidaturesRouteImport.update({
     id: '/organisation/offres/$id/candidatures',
     path: '/organisation/offres/$id/candidatures',
-    getParentRoute: () => AppRoute,
+    getParentRoute: () => AppRouteRoute,
   } as any)
 const AppOrganisationOffresIdModifierRoute =
   AppOrganisationOffresIdModifierRouteImport.update({
     id: '/organisation/offres/$id/modifier',
     path: '/organisation/offres/$id/modifier',
-    getParentRoute: () => AppRoute,
+    getParentRoute: () => AppRouteRoute,
   } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/acces-refuse': typeof AccesRefuseRoute
   '/connexion': typeof ConnexionRoute
+  '/developpeurs': typeof DeveloppeursRouteWithChildren
   '/inscription': typeof InscriptionRoute
+  '/offres': typeof OffresRouteWithChildren
+  '/developpeurs/$id': typeof DeveloppeursIdRoute
+  '/offres/$id': typeof OffresIdRoute
+  '/organisation/developpeurs': typeof AppOrganisationDeveloppeursRouteRouteWithChildren
+  '/administrateur/comptes': typeof AppAdministrateurComptesRoute
+  '/administrateur/offres': typeof AppAdministrateurOffresRoute
+  '/administrateur/statistiques': typeof AppAdministrateurStatistiquesRoute
   '/developpeur/candidatures': typeof AppDeveloppeurCandidaturesRoute
+  '/developpeur/recherches-sauvegardees': typeof AppDeveloppeurRecherchesSauvegardeesRoute
   '/organisation/candidatures': typeof AppOrganisationCandidaturesRoute
-  '/organisation/developpeurs': typeof AppOrganisationDeveloppeursRouteWithChildren
+  '/organisation/matching': typeof AppOrganisationMatchingRoute
   '/administrateur/': typeof AppAdministrateurIndexRoute
   '/developpeur/': typeof AppDeveloppeurIndexRoute
   '/organisation/': typeof AppOrganisationIndexRoute
@@ -166,9 +232,18 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/acces-refuse': typeof AccesRefuseRoute
   '/connexion': typeof ConnexionRoute
+  '/developpeurs': typeof DeveloppeursRouteWithChildren
   '/inscription': typeof InscriptionRoute
+  '/offres': typeof OffresRouteWithChildren
+  '/developpeurs/$id': typeof DeveloppeursIdRoute
+  '/offres/$id': typeof OffresIdRoute
+  '/administrateur/comptes': typeof AppAdministrateurComptesRoute
+  '/administrateur/offres': typeof AppAdministrateurOffresRoute
+  '/administrateur/statistiques': typeof AppAdministrateurStatistiquesRoute
   '/developpeur/candidatures': typeof AppDeveloppeurCandidaturesRoute
+  '/developpeur/recherches-sauvegardees': typeof AppDeveloppeurRecherchesSauvegardeesRoute
   '/organisation/candidatures': typeof AppOrganisationCandidaturesRoute
+  '/organisation/matching': typeof AppOrganisationMatchingRoute
   '/administrateur': typeof AppAdministrateurIndexRoute
   '/developpeur': typeof AppDeveloppeurIndexRoute
   '/organisation': typeof AppOrganisationIndexRoute
@@ -185,13 +260,22 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/_app': typeof AppRouteWithChildren
+  '/_app': typeof AppRouteRouteWithChildren
   '/acces-refuse': typeof AccesRefuseRoute
   '/connexion': typeof ConnexionRoute
+  '/developpeurs': typeof DeveloppeursRouteWithChildren
   '/inscription': typeof InscriptionRoute
+  '/offres': typeof OffresRouteWithChildren
+  '/developpeurs/$id': typeof DeveloppeursIdRoute
+  '/offres/$id': typeof OffresIdRoute
+  '/_app/organisation/developpeurs': typeof AppOrganisationDeveloppeursRouteRouteWithChildren
+  '/_app/administrateur/comptes': typeof AppAdministrateurComptesRoute
+  '/_app/administrateur/offres': typeof AppAdministrateurOffresRoute
+  '/_app/administrateur/statistiques': typeof AppAdministrateurStatistiquesRoute
   '/_app/developpeur/candidatures': typeof AppDeveloppeurCandidaturesRoute
+  '/_app/developpeur/recherches-sauvegardees': typeof AppDeveloppeurRecherchesSauvegardeesRoute
   '/_app/organisation/candidatures': typeof AppOrganisationCandidaturesRoute
-  '/_app/organisation/developpeurs': typeof AppOrganisationDeveloppeursRouteWithChildren
+  '/_app/organisation/matching': typeof AppOrganisationMatchingRoute
   '/_app/administrateur/': typeof AppAdministrateurIndexRoute
   '/_app/developpeur/': typeof AppDeveloppeurIndexRoute
   '/_app/organisation/': typeof AppOrganisationIndexRoute
@@ -211,10 +295,19 @@ export interface FileRouteTypes {
     | '/'
     | '/acces-refuse'
     | '/connexion'
+    | '/developpeurs'
     | '/inscription'
-    | '/developpeur/candidatures'
-    | '/organisation/candidatures'
+    | '/offres'
+    | '/developpeurs/$id'
+    | '/offres/$id'
     | '/organisation/developpeurs'
+    | '/administrateur/comptes'
+    | '/administrateur/offres'
+    | '/administrateur/statistiques'
+    | '/developpeur/candidatures'
+    | '/developpeur/recherches-sauvegardees'
+    | '/organisation/candidatures'
+    | '/organisation/matching'
     | '/administrateur/'
     | '/developpeur/'
     | '/organisation/'
@@ -232,9 +325,18 @@ export interface FileRouteTypes {
     | '/'
     | '/acces-refuse'
     | '/connexion'
+    | '/developpeurs'
     | '/inscription'
+    | '/offres'
+    | '/developpeurs/$id'
+    | '/offres/$id'
+    | '/administrateur/comptes'
+    | '/administrateur/offres'
+    | '/administrateur/statistiques'
     | '/developpeur/candidatures'
+    | '/developpeur/recherches-sauvegardees'
     | '/organisation/candidatures'
+    | '/organisation/matching'
     | '/administrateur'
     | '/developpeur'
     | '/organisation'
@@ -253,10 +355,19 @@ export interface FileRouteTypes {
     | '/_app'
     | '/acces-refuse'
     | '/connexion'
+    | '/developpeurs'
     | '/inscription'
-    | '/_app/developpeur/candidatures'
-    | '/_app/organisation/candidatures'
+    | '/offres'
+    | '/developpeurs/$id'
+    | '/offres/$id'
     | '/_app/organisation/developpeurs'
+    | '/_app/administrateur/comptes'
+    | '/_app/administrateur/offres'
+    | '/_app/administrateur/statistiques'
+    | '/_app/developpeur/candidatures'
+    | '/_app/developpeur/recherches-sauvegardees'
+    | '/_app/organisation/candidatures'
+    | '/_app/organisation/matching'
     | '/_app/administrateur/'
     | '/_app/developpeur/'
     | '/_app/organisation/'
@@ -273,10 +384,12 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AppRoute: typeof AppRouteWithChildren
+  AppRouteRoute: typeof AppRouteRouteWithChildren
   AccesRefuseRoute: typeof AccesRefuseRoute
   ConnexionRoute: typeof ConnexionRoute
+  DeveloppeursRoute: typeof DeveloppeursRouteWithChildren
   InscriptionRoute: typeof InscriptionRoute
+  OffresRoute: typeof OffresRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -292,7 +405,7 @@ declare module '@tanstack/react-router' {
       id: '/_app'
       path: ''
       fullPath: '/'
-      preLoaderRoute: typeof AppRouteImport
+      preLoaderRoute: typeof AppRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/acces-refuse': {
@@ -309,6 +422,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ConnexionRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/developpeurs': {
+      id: '/developpeurs'
+      path: '/developpeurs'
+      fullPath: '/developpeurs'
+      preLoaderRoute: typeof DeveloppeursRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/inscription': {
       id: '/inscription'
       path: '/inscription'
@@ -316,135 +436,196 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof InscriptionRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/offres': {
+      id: '/offres'
+      path: '/offres'
+      fullPath: '/offres'
+      preLoaderRoute: typeof OffresRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/developpeurs/$id': {
+      id: '/developpeurs/$id'
+      path: '/$id'
+      fullPath: '/developpeurs/$id'
+      preLoaderRoute: typeof DeveloppeursIdRouteImport
+      parentRoute: typeof DeveloppeursRoute
+    }
+    '/offres/$id': {
+      id: '/offres/$id'
+      path: '/$id'
+      fullPath: '/offres/$id'
+      preLoaderRoute: typeof OffresIdRouteImport
+      parentRoute: typeof OffresRoute
+    }
     '/_app/administrateur/': {
       id: '/_app/administrateur/'
       path: '/administrateur'
       fullPath: '/administrateur/'
       preLoaderRoute: typeof AppAdministrateurIndexRouteImport
-      parentRoute: typeof AppRoute
+      parentRoute: typeof AppRouteRoute
+    }
+    '/_app/administrateur/comptes': {
+      id: '/_app/administrateur/comptes'
+      path: '/administrateur/comptes'
+      fullPath: '/administrateur/comptes'
+      preLoaderRoute: typeof AppAdministrateurComptesRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
+    '/_app/administrateur/offres': {
+      id: '/_app/administrateur/offres'
+      path: '/administrateur/offres'
+      fullPath: '/administrateur/offres'
+      preLoaderRoute: typeof AppAdministrateurOffresRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
+    '/_app/administrateur/statistiques': {
+      id: '/_app/administrateur/statistiques'
+      path: '/administrateur/statistiques'
+      fullPath: '/administrateur/statistiques'
+      preLoaderRoute: typeof AppAdministrateurStatistiquesRouteImport
+      parentRoute: typeof AppRouteRoute
     }
     '/_app/developpeur/': {
       id: '/_app/developpeur/'
       path: '/developpeur'
       fullPath: '/developpeur/'
       preLoaderRoute: typeof AppDeveloppeurIndexRouteImport
-      parentRoute: typeof AppRoute
+      parentRoute: typeof AppRouteRoute
     }
     '/_app/developpeur/candidatures': {
       id: '/_app/developpeur/candidatures'
       path: '/developpeur/candidatures'
       fullPath: '/developpeur/candidatures'
       preLoaderRoute: typeof AppDeveloppeurCandidaturesRouteImport
-      parentRoute: typeof AppRoute
+      parentRoute: typeof AppRouteRoute
+    }
+    '/_app/developpeur/recherches-sauvegardees': {
+      id: '/_app/developpeur/recherches-sauvegardees'
+      path: '/developpeur/recherches-sauvegardees'
+      fullPath: '/developpeur/recherches-sauvegardees'
+      preLoaderRoute: typeof AppDeveloppeurRecherchesSauvegardeesRouteImport
+      parentRoute: typeof AppRouteRoute
     }
     '/_app/organisation/': {
       id: '/_app/organisation/'
       path: '/organisation'
       fullPath: '/organisation/'
       preLoaderRoute: typeof AppOrganisationIndexRouteImport
-      parentRoute: typeof AppRoute
+      parentRoute: typeof AppRouteRoute
     }
     '/_app/organisation/candidatures': {
       id: '/_app/organisation/candidatures'
       path: '/organisation/candidatures'
       fullPath: '/organisation/candidatures'
       preLoaderRoute: typeof AppOrganisationCandidaturesRouteImport
-      parentRoute: typeof AppRoute
+      parentRoute: typeof AppRouteRoute
     }
     '/_app/organisation/developpeurs': {
       id: '/_app/organisation/developpeurs'
       path: '/organisation/developpeurs'
       fullPath: '/organisation/developpeurs'
-      preLoaderRoute: typeof AppOrganisationDeveloppeursRouteImport
-      parentRoute: typeof AppRoute
+      preLoaderRoute: typeof AppOrganisationDeveloppeursRouteRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
+    '/_app/organisation/matching': {
+      id: '/_app/organisation/matching'
+      path: '/organisation/matching'
+      fullPath: '/organisation/matching'
+      preLoaderRoute: typeof AppOrganisationMatchingRouteImport
+      parentRoute: typeof AppRouteRoute
     }
     '/_app/developpeur/offres/': {
       id: '/_app/developpeur/offres/'
       path: '/developpeur/offres'
       fullPath: '/developpeur/offres/'
       preLoaderRoute: typeof AppDeveloppeurOffresIndexRouteImport
-      parentRoute: typeof AppRoute
+      parentRoute: typeof AppRouteRoute
     }
     '/_app/developpeur/offres/$id': {
       id: '/_app/developpeur/offres/$id'
       path: '/developpeur/offres/$id'
       fullPath: '/developpeur/offres/$id'
       preLoaderRoute: typeof AppDeveloppeurOffresIdRouteImport
-      parentRoute: typeof AppRoute
+      parentRoute: typeof AppRouteRoute
     }
     '/_app/developpeur/profil/creation': {
       id: '/_app/developpeur/profil/creation'
       path: '/developpeur/profil/creation'
       fullPath: '/developpeur/profil/creation'
       preLoaderRoute: typeof AppDeveloppeurProfilCreationRouteImport
-      parentRoute: typeof AppRoute
+      parentRoute: typeof AppRouteRoute
     }
     '/_app/organisation/developpeurs/': {
       id: '/_app/organisation/developpeurs/'
       path: '/'
       fullPath: '/organisation/developpeurs/'
       preLoaderRoute: typeof AppOrganisationDeveloppeursIndexRouteImport
-      parentRoute: typeof AppOrganisationDeveloppeursRoute
+      parentRoute: typeof AppOrganisationDeveloppeursRouteRoute
     }
     '/_app/organisation/developpeurs/$id': {
       id: '/_app/organisation/developpeurs/$id'
       path: '/$id'
       fullPath: '/organisation/developpeurs/$id'
       preLoaderRoute: typeof AppOrganisationDeveloppeursIdRouteImport
-      parentRoute: typeof AppOrganisationDeveloppeursRoute
+      parentRoute: typeof AppOrganisationDeveloppeursRouteRoute
     }
     '/_app/organisation/offres/': {
       id: '/_app/organisation/offres/'
       path: '/organisation/offres'
       fullPath: '/organisation/offres/'
       preLoaderRoute: typeof AppOrganisationOffresIndexRouteImport
-      parentRoute: typeof AppRoute
+      parentRoute: typeof AppRouteRoute
     }
     '/_app/organisation/offres/nouvelle': {
       id: '/_app/organisation/offres/nouvelle'
       path: '/organisation/offres/nouvelle'
       fullPath: '/organisation/offres/nouvelle'
       preLoaderRoute: typeof AppOrganisationOffresNouvelleRouteImport
-      parentRoute: typeof AppRoute
+      parentRoute: typeof AppRouteRoute
     }
     '/_app/organisation/offres/$id/candidatures': {
       id: '/_app/organisation/offres/$id/candidatures'
       path: '/organisation/offres/$id/candidatures'
       fullPath: '/organisation/offres/$id/candidatures'
       preLoaderRoute: typeof AppOrganisationOffresIdCandidaturesRouteImport
-      parentRoute: typeof AppRoute
+      parentRoute: typeof AppRouteRoute
     }
     '/_app/organisation/offres/$id/modifier': {
       id: '/_app/organisation/offres/$id/modifier'
       path: '/organisation/offres/$id/modifier'
       fullPath: '/organisation/offres/$id/modifier'
       preLoaderRoute: typeof AppOrganisationOffresIdModifierRouteImport
-      parentRoute: typeof AppRoute
+      parentRoute: typeof AppRouteRoute
     }
   }
 }
 
-interface AppOrganisationDeveloppeursRouteChildren {
+interface AppOrganisationDeveloppeursRouteRouteChildren {
   AppOrganisationDeveloppeursIdRoute: typeof AppOrganisationDeveloppeursIdRoute
   AppOrganisationDeveloppeursIndexRoute: typeof AppOrganisationDeveloppeursIndexRoute
 }
 
-const AppOrganisationDeveloppeursRouteChildren: AppOrganisationDeveloppeursRouteChildren =
+const AppOrganisationDeveloppeursRouteRouteChildren: AppOrganisationDeveloppeursRouteRouteChildren =
   {
     AppOrganisationDeveloppeursIdRoute: AppOrganisationDeveloppeursIdRoute,
     AppOrganisationDeveloppeursIndexRoute:
       AppOrganisationDeveloppeursIndexRoute,
   }
 
-const AppOrganisationDeveloppeursRouteWithChildren =
-  AppOrganisationDeveloppeursRoute._addFileChildren(
-    AppOrganisationDeveloppeursRouteChildren,
+const AppOrganisationDeveloppeursRouteRouteWithChildren =
+  AppOrganisationDeveloppeursRouteRoute._addFileChildren(
+    AppOrganisationDeveloppeursRouteRouteChildren,
   )
 
-interface AppRouteChildren {
+interface AppRouteRouteChildren {
+  AppOrganisationDeveloppeursRouteRoute: typeof AppOrganisationDeveloppeursRouteRouteWithChildren
+  AppAdministrateurComptesRoute: typeof AppAdministrateurComptesRoute
+  AppAdministrateurOffresRoute: typeof AppAdministrateurOffresRoute
+  AppAdministrateurStatistiquesRoute: typeof AppAdministrateurStatistiquesRoute
   AppDeveloppeurCandidaturesRoute: typeof AppDeveloppeurCandidaturesRoute
+  AppDeveloppeurRecherchesSauvegardeesRoute: typeof AppDeveloppeurRecherchesSauvegardeesRoute
   AppOrganisationCandidaturesRoute: typeof AppOrganisationCandidaturesRoute
-  AppOrganisationDeveloppeursRoute: typeof AppOrganisationDeveloppeursRouteWithChildren
+  AppOrganisationMatchingRoute: typeof AppOrganisationMatchingRoute
   AppAdministrateurIndexRoute: typeof AppAdministrateurIndexRoute
   AppDeveloppeurIndexRoute: typeof AppDeveloppeurIndexRoute
   AppOrganisationIndexRoute: typeof AppOrganisationIndexRoute
@@ -457,11 +638,17 @@ interface AppRouteChildren {
   AppOrganisationOffresIdModifierRoute: typeof AppOrganisationOffresIdModifierRoute
 }
 
-const AppRouteChildren: AppRouteChildren = {
+const AppRouteRouteChildren: AppRouteRouteChildren = {
+  AppOrganisationDeveloppeursRouteRoute:
+    AppOrganisationDeveloppeursRouteRouteWithChildren,
+  AppAdministrateurComptesRoute: AppAdministrateurComptesRoute,
+  AppAdministrateurOffresRoute: AppAdministrateurOffresRoute,
+  AppAdministrateurStatistiquesRoute: AppAdministrateurStatistiquesRoute,
   AppDeveloppeurCandidaturesRoute: AppDeveloppeurCandidaturesRoute,
+  AppDeveloppeurRecherchesSauvegardeesRoute:
+    AppDeveloppeurRecherchesSauvegardeesRoute,
   AppOrganisationCandidaturesRoute: AppOrganisationCandidaturesRoute,
-  AppOrganisationDeveloppeursRoute:
-    AppOrganisationDeveloppeursRouteWithChildren,
+  AppOrganisationMatchingRoute: AppOrganisationMatchingRoute,
   AppAdministrateurIndexRoute: AppAdministrateurIndexRoute,
   AppDeveloppeurIndexRoute: AppDeveloppeurIndexRoute,
   AppOrganisationIndexRoute: AppOrganisationIndexRoute,
@@ -475,14 +662,41 @@ const AppRouteChildren: AppRouteChildren = {
   AppOrganisationOffresIdModifierRoute: AppOrganisationOffresIdModifierRoute,
 }
 
-const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
+const AppRouteRouteWithChildren = AppRouteRoute._addFileChildren(
+  AppRouteRouteChildren,
+)
+
+interface DeveloppeursRouteChildren {
+  DeveloppeursIdRoute: typeof DeveloppeursIdRoute
+}
+
+const DeveloppeursRouteChildren: DeveloppeursRouteChildren = {
+  DeveloppeursIdRoute: DeveloppeursIdRoute,
+}
+
+const DeveloppeursRouteWithChildren = DeveloppeursRoute._addFileChildren(
+  DeveloppeursRouteChildren,
+)
+
+interface OffresRouteChildren {
+  OffresIdRoute: typeof OffresIdRoute
+}
+
+const OffresRouteChildren: OffresRouteChildren = {
+  OffresIdRoute: OffresIdRoute,
+}
+
+const OffresRouteWithChildren =
+  OffresRoute._addFileChildren(OffresRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AppRoute: AppRouteWithChildren,
+  AppRouteRoute: AppRouteRouteWithChildren,
   AccesRefuseRoute: AccesRefuseRoute,
   ConnexionRoute: ConnexionRoute,
+  DeveloppeursRoute: DeveloppeursRouteWithChildren,
   InscriptionRoute: InscriptionRoute,
+  OffresRoute: OffresRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -30,7 +30,7 @@ Toutes les routes utilisent le JWT du compte connecté. Aucun `userId` n’est e
 | POST | `/profil` | Créer le profil après l’inscription du compte |
 | PUT | `/profil` | Modifier le profil existant |
 
-Les compétences sont envoyées dans le même objet JSON que le profil via `competencesPrincipales` et `competencesSupplementaires`. Elles sont stockées avec le profil dans le modèle courant pour garder un contrat identique entre Web et Mobile. Les anciennes routes basées sur un identifiant (`/api/profil/{userId}/main-skills` et `/api/users/{id}/skills`) ne sont pas réutilisées, car elles ne correspondent pas au modèle JWT du projet principal. Un script facultatif `docs/migrations/2026-12-05_import_legacy_profile_skills.sql` permet de reprendre les données de l’ancienne base si les anciennes tables sont présentes dans la même base PostgreSQL ; la correspondance se fait par e-mail et les comptes sans correspondance sont ignorés.
+Les compétences sont envoyées dans le même objet JSON que le profil via `competencesPrincipales` et `competencesSupplementaires`. Elles sont stockées avec le profil dans le modèle courant pour garder un contrat identique entre Web et Mobile. Les anciennes routes basées sur un identifiant (`/api/profil/{userId}/main-skills` et `/api/users/{id}/skills`) ne sont pas réutilisées, car elles ne correspondent pas au modèle JWT du projet principal. Un script facultatif `backend/database/migrations/2026-12-05_import_legacy_profile_skills.sql` permet de reprendre les données de l’ancienne base si les anciennes tables sont présentes dans la même base PostgreSQL ; la correspondance se fait par e-mail et les comptes sans correspondance sont ignorés.
 
 ## Fichiers principaux adaptés
 
@@ -42,6 +42,6 @@ Les compétences sont envoyées dans le même objet JSON que le profil via `comp
 
 L’environnement de préparation ne contient pas Maven, Flutter/Dart ni les dépendances npm installées. Après extraction :
 
-- Backend : `cd web/backend` puis `./mvnw test` (Windows : `mvnw.cmd test`).
+- Backend : `cd backend` puis `./mvnw test` (Windows : `mvnw.cmd test`).
 - Web : `cd web/frontend`, `npm install --legacy-peer-deps`, puis `npm run build`.
 - Mobile : `cd mobile`, `flutter pub get`, puis `flutter analyze` et `flutter test`.

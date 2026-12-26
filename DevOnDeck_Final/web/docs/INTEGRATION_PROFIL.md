@@ -21,7 +21,7 @@ Les anciennes tables `users`, `skills`, `user_main_skills` et `additional_skills
 
 ## Import des anciennes données
 
-Le script `migrations/2026-12-05_import_legacy_profile_skills.sql` est facultatif. Il est prévu uniquement si l'ancienne base et la nouvelle base sont réunies dans la même base PostgreSQL. Il associe les comptes par adresse e-mail et importe description, biographie et compétences. Sauvegarder la base avant son exécution.
+Le script `backend/database/migrations/2026-12-05_import_legacy_profile_skills.sql` est facultatif. Il est prévu uniquement si l'ancienne base et la nouvelle base sont réunies dans la même base PostgreSQL. Il associe les comptes par adresse e-mail et importe description, biographie et compétences. Sauvegarder la base avant son exécution.
 
 ## Vérifications
 

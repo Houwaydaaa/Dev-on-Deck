@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:devondeck_mobile/models/user_session.dart';
-import 'package:devondeck_mobile/models/notification_model.dart';
+import 'package:devondeck_mobile/models/auth/user_session.dart';
+import 'package:devondeck_mobile/models/shared/notification_model.dart';
 import 'package:devondeck_mobile/services/notification_service.dart';
-import 'package:devondeck_mobile/screens/notifications_screen.dart';
+import 'package:devondeck_mobile/screens/shared/notifications_screen.dart';
 import 'package:devondeck_mobile/theme/app_theme.dart';
 
 class NotificationsTest extends NotificationService {

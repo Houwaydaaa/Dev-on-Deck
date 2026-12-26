@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:devondeck_mobile/models/user_session.dart';
+import 'package:devondeck_mobile/models/auth/user_session.dart';
 
 void main() {
   test('le rôle est lu dans la réponse de connexion', () {

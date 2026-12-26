@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:devondeck_mobile/models/message_model.dart';
+import 'package:devondeck_mobile/models/shared/message_model.dart';
 
 void main() {
   test('lecture du message envoyé par Spring Boot', () {

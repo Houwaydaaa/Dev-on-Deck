@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:devondeck_mobile/models/user_session.dart';
-import 'package:devondeck_mobile/models/message_model.dart';
+import 'package:devondeck_mobile/models/auth/user_session.dart';
+import 'package:devondeck_mobile/models/shared/message_model.dart';
 import 'package:devondeck_mobile/services/message_service.dart';
-import 'package:devondeck_mobile/screens/messages_screen.dart';
+import 'package:devondeck_mobile/screens/shared/messages_screen.dart';
 
 class MessagerieTest extends MessageService {
   bool lu = false;

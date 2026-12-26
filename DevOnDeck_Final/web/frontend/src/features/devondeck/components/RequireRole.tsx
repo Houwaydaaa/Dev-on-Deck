@@ -9,6 +9,7 @@ export default function RequireRole({ role, children }: { role: Role; children: 
   const { user, ready } = useAuth();
   if (!ready) return null;
   if (!user) return <Navigate to="/connexion" replace />;
-  if (normalizeRole(user.role) !== normalizeRole(role)) return <Navigate to="/acces-refuse" replace />;
+  if (normalizeRole(user.role) !== normalizeRole(role))
+    return <Navigate to="/acces-refuse" replace />;
   return <>{children}</>;
 }
